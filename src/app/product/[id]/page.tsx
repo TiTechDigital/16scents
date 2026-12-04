@@ -401,14 +401,17 @@ export default function ProductPage({ params }: ProductPageProps) {
               <p className="text-xl text-gray-600  font-light italic">
                 {fragrance.tagline}
               </p>
-              <div className="mt-5 inline-flex items-center gap-2.5 leading-none">
-                <Stars rating={Math.round(averageRating)} sizeClass="h-5 w-5" />
-                <p className="text-sm text-gray-600 font-light leading-none">
-                  {reviewCount > 0
-                    ? `${averageRating.toFixed(1)} mesatarisht (${reviewCount} vlerësim${reviewCount === 1 ? "" : "e"})`
-                    : "Nuk ka vlerësime ende"}
-                </p>
-              </div>
+              {reviewCount > 0 && (
+                <div className="mt-5 inline-flex items-center gap-2.5 leading-none">
+                  <Stars
+                    rating={Math.round(averageRating)}
+                    sizeClass="h-5 w-5"
+                  />
+                  <p className="text-sm text-gray-600 font-light leading-none">
+                    {`${averageRating.toFixed(1)} mesatarisht (${reviewCount} vlerësim${reviewCount === 1 ? "" : "e"})`}
+                  </p>
+                </div>
+              )}
             </div>
 
             <div>
@@ -563,17 +566,17 @@ export default function ProductPage({ params }: ProductPageProps) {
                       Përshtypjet e klientëve
                     </h3>
                   </div>
-                  <div className="inline-flex items-center gap-2.5 leading-none">
-                    <Stars
-                      rating={Math.round(averageRating)}
-                      sizeClass="h-4 w-4"
-                    />
-                    <p className="text-sm text-gray-600 font-light leading-none">
-                      {reviewCount > 0
-                        ? `${averageRating.toFixed(1)} / 5 (${reviewCount})`
-                        : "Nuk ka vlerësime ende"}
-                    </p>
-                  </div>
+                  {reviewCount > 0 && (
+                    <div className="inline-flex items-center gap-2.5 leading-none">
+                      <Stars
+                        rating={Math.round(averageRating)}
+                        sizeClass="h-4 w-4"
+                      />
+                      <p className="text-sm text-gray-600 font-light leading-none">
+                        {`${averageRating.toFixed(1)} / 5 (${reviewCount})`}
+                      </p>
+                    </div>
+                  )}
                 </div>
 
                 {orderedReviews.length > 0 ? (
