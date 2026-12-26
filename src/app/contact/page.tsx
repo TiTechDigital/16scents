@@ -51,7 +51,7 @@ export default function ContactPage() {
   };
 
   const email = text("Contact Info", "Email Address", "hello@16scents.com");
-  const phone = text("Contact Info", "Phone Number", "+92 310 5018825");
+  const phone = text("Contact Info", "Phone Number", "+355 69 317 9995");
   const instagram = text(
     "Contact Info",
     "Instagram Link",
