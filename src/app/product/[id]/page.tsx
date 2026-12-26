@@ -10,6 +10,7 @@ import { notFound } from "next/navigation";
 import { useEffect, useState, use } from "react";
 import Link from "next/link";
 import { categoryLabels, normalizeCategory } from "@/lib/category";
+import { whatsappLink } from "@/lib/whatsapp";
 
 interface ProductPageProps {
   params: Promise<{ id: string }>;
@@ -349,7 +350,7 @@ export default function ProductPage({ params }: ProductPageProps) {
             priority
             sizes="(max-width: 1024px) 78vw, 36vw"
             rounded="rounded-[2rem]"
-            className="mx-3 mt-16 h-[62svh] lg:m-4 lg:h-[calc(100svh-2rem)]"
+            className="mx-3 mt-16 h-[62svh] max-h-[130vw] lg:m-4 lg:max-h-none lg:h-[calc(100svh-2rem)]"
           />
         </div>
 
@@ -388,9 +389,16 @@ export default function ProductPage({ params }: ProductPageProps) {
             {fragrance.fullDescription}
           </p>
 
-          <Link href="/contact" className="action mt-8">
-            Pyet për këtë parfum
-          </Link>
+          <a
+            href={whatsappLink(
+              `Përshëndetje! Dua të di më shumë për parfumin ${fragrance.name}.`,
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="action mt-8"
+          >
+            Pyet në WhatsApp
+          </a>
 
           <div className="mt-16">
             <ScentProfile

@@ -23,7 +23,7 @@ const policySections = [
     id: "privacy-policy",
     title: "Politika e privatësisë",
     points: [
-      "Ne mbledhim vetëm të dhënat e kontaktit që ju zgjidhni të dërgoni përmes formularit tonë të kontaktit.",
+      "Kur na shkruani në WhatsApp, ne marrim numrin tuaj, emrin e profilit dhe mesazhin që dërgoni.",
       "Të dhënat tuaja përdoren vetëm për t'iu përgjigjur kërkesës suaj dhe nuk shiten kurrë palëve të treta.",
       "Ju mund të kërkoni përditësim ose fshirje të të dhënave tuaja duke na kontaktuar drejtpërdrejt.",
     ],
