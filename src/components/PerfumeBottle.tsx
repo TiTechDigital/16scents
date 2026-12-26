@@ -59,7 +59,7 @@ function LabelName({ name, variant }: { name: string; variant: BottleVariant }) 
         </span>
         {caps ? (
           <span
-            className="font-display uppercase leading-none"
+            className="font-label-caps uppercase leading-none"
             style={{ fontSize: `${fit(caps, 0.63, 35, 8.4)}cqw` }}
           >
             {caps}

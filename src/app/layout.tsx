@@ -3,25 +3,25 @@ import {
   Allison,
   Belleza,
   EB_Garamond,
-  Hanken_Grotesk,
+  Familjen_Grotesk,
 } from "next/font/google";
 import "./globals.css";
 import AppShell from "./AppShell";
 import { ClientProviders } from "@/components/ClientProviders";
 
-// Site typefaces. Belleza echoes the flared capitals on the rose label.
-const display = Belleza({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-display",
-});
-const body = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-body" });
+// The one typeface the site is set in.
+const sans = Familjen_Grotesk({ subsets: ["latin"], variable: "--font-sans" });
 
-// Only used for the names printed on the bottle labels.
+// These only print names on the bottle labels, matching the real lettering.
 const labelScript = Allison({
   subsets: ["latin"],
   weight: "400",
   variable: "--font-label-script",
+});
+const labelCaps = Belleza({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-label-caps",
 });
 const labelSerif = EB_Garamond({
   subsets: ["latin"],
@@ -52,7 +52,7 @@ export default function RootLayout({
   return (
     <html
       lang="sq"
-      className={`${display.variable} ${body.variable} ${labelScript.variable} ${labelSerif.variable}`}
+      className={`${sans.variable} ${labelScript.variable} ${labelCaps.variable} ${labelSerif.variable}`}
       suppressHydrationWarning
     >
       <head>

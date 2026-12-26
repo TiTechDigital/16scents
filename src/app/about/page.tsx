@@ -120,24 +120,21 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Set out like the black label: a frame inside a frame */}
-      <section className="bg-ink p-4 text-petal sm:p-6 lg:p-8">
-        <div className="border border-petal/50 py-20 lg:py-28">
-          <div className="shell">
-            <h2 className="text-4xl lg:text-5xl">
-              {text("Values", "Title", "Vlerat tona")}
-            </h2>
-            <dl className="mt-12 grid gap-12 md:grid-cols-3 lg:mt-20 lg:gap-16">
-              {values.map((value) => (
-                <div key={value.title}>
-                  <dt className="font-display text-3xl">{value.title}</dt>
-                  <dd className="mt-3 max-w-[40ch] text-petal/85">
-                    {value.description}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+      <section className="bg-ink py-20 text-petal lg:py-28">
+        <div className="shell">
+          <h2 className="text-4xl lg:text-5xl">
+            {text("Values", "Title", "Vlerat tona")}
+          </h2>
+          <dl className="mt-12 grid gap-12 md:grid-cols-3 lg:mt-20 lg:gap-16">
+            {values.map((value) => (
+              <div key={value.title}>
+                <dt className="display text-3xl">{value.title}</dt>
+                <dd className="mt-3 max-w-[40ch] text-petal/85">
+                  {value.description}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
@@ -170,7 +167,7 @@ export default function AboutPage() {
           <dl className="mt-10 grid gap-8 sm:grid-cols-2">
             {features.map((feature) => (
               <div key={feature.title}>
-                <dt className="font-display text-2xl">{feature.title}</dt>
+                <dt className="display text-2xl">{feature.title}</dt>
                 <dd className="mt-2">{feature.description}</dd>
               </div>
             ))}
@@ -190,7 +187,7 @@ export default function AboutPage() {
               "Zbuloni parfumet që përcaktojnë luksin e qetë dhe gjeni aromën tuaj firmë.",
             )}
           </p>
-          <Link href="/fragrances" className="btn mt-8">
+          <Link href="/fragrances" className="action mt-8">
             {text("CTA", "Button Text", "Zbuloni koleksionin")}
           </Link>
         </div>

@@ -4,7 +4,6 @@ import { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import ScrollToTop from "@/components/ScrollToTop";
 
 export default function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -19,7 +18,6 @@ export default function AppShell({ children }: { children: ReactNode }) {
     <>
       <Navigation />
       {children}
-      <ScrollToTop />
       <Footer />
     </>
   );

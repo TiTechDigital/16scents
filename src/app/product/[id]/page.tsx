@@ -388,7 +388,7 @@ export default function ProductPage({ params }: ProductPageProps) {
             {fragrance.fullDescription}
           </p>
 
-          <Link href="/contact" className="btn mt-8 w-full sm:w-auto">
+          <Link href="/contact" className="action mt-8">
             Na pyesni për këtë parfum
           </Link>
 
@@ -483,7 +483,7 @@ export default function ProductPage({ params }: ProductPageProps) {
               />
             </div>
 
-            <button type="submit" disabled={isSubmittingReview} className="btn">
+            <button type="submit" disabled={isSubmittingReview} className="action">
               {isSubmittingReview ? "Duke dërguar…" : "Dërgo vlerësimin"}
             </button>
             <p role="status" className="min-h-[1.6em] font-medium">

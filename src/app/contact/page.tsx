@@ -82,7 +82,7 @@ export default function ContactPage() {
             <dt className="text-ink-soft">
               {text("Contact Info", "Email Label", "Email")}
             </dt>
-            <dd className="font-display text-2xl">
+            <dd className="display text-2xl">
               <a href={`mailto:${email}`} className="link">
                 {email}
               </a>
@@ -92,7 +92,7 @@ export default function ContactPage() {
             <dt className="text-ink-soft">
               {text("Contact Info", "Phone Label", "Telefon")}
             </dt>
-            <dd className="font-display text-2xl">
+            <dd className="display text-2xl">
               <a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="link">
                 {phone}
               </a>
@@ -151,7 +151,7 @@ export default function ContactPage() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="btn w-full sm:w-auto"
+            className="action"
           >
             {isSubmitting ? "Duke dërguar…" : "Dërgo mesazhin"}
           </button>

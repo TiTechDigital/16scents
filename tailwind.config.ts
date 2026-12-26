@@ -9,10 +9,11 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        display: ["var(--font-display)", "Optima", "sans-serif"],
-        serif: ["var(--font-display)", "Optima", "sans-serif"],
-        sans: ["var(--font-body)", "system-ui", "sans-serif"],
-        agrandir: ["var(--font-body)", "system-ui", "sans-serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        // Older class names still used in the admin panel
+        serif: ["var(--font-sans)", "system-ui", "sans-serif"],
+        agrandir: ["var(--font-sans)", "system-ui", "sans-serif"],
+        "label-caps": ["var(--font-label-caps)", "Optima", "sans-serif"],
         "label-script": ["var(--font-label-script)", "cursive"],
         "label-serif": ["var(--font-label-serif)", "Georgia", "serif"],
       },

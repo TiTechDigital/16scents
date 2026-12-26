@@ -3,11 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import {
-  Bars2Icon,
-  MagnifyingGlassIcon,
-  XMarkIcon,
-} from "@heroicons/react/24/outline";
 import BrandMark from "./BrandMark";
 
 type SearchProduct = {
@@ -137,7 +132,7 @@ export default function Navigation() {
             </span>
           </Link>
 
-          <div className="flex items-center gap-1 md:gap-8">
+          <div className="flex items-center gap-2 md:gap-8">
             <nav aria-label="Kryesore" className="hidden gap-8 md:flex">
               {links.map((link) => (
                 <Link
@@ -155,18 +150,16 @@ export default function Navigation() {
             <button
               type="button"
               onClick={openSearch}
-              className="grid h-11 w-11 place-items-center"
-              aria-label="Kërko parfume"
+              className="px-2 py-2 decoration-1 underline-offset-8 hover:underline md:px-0"
             >
-              <MagnifyingGlassIcon className="h-6 w-6" aria-hidden="true" />
+              Kërko
             </button>
             <button
               type="button"
               onClick={openMenu}
-              className="-mr-2 grid h-11 w-11 place-items-center md:hidden"
-              aria-label="Hap menynë"
+              className="-mr-2 px-2 py-2 md:hidden"
             >
-              <Bars2Icon className="h-7 w-7" aria-hidden="true" />
+              Menyja
             </button>
           </div>
         </div>
@@ -185,15 +178,14 @@ export default function Navigation() {
             <button
               type="button"
               onClick={closeMenu}
-              className="-mr-2 grid h-11 w-11 place-items-center"
-              aria-label="Mbyll menynë"
+              className="-mr-2 px-2 py-2"
             >
-              <XMarkIcon className="h-7 w-7" aria-hidden="true" />
+              Mbyll
             </button>
           </div>
           <nav
             aria-label="Menyja"
-            className="shell mt-auto flex flex-col pb-14 font-display text-5xl leading-tight"
+            className="shell mt-auto flex flex-col pb-14 display text-5xl leading-tight"
           >
             {[{ name: "Kryefaqja", href: "/" }, ...links].map((link) => (
               <Link
@@ -232,16 +224,15 @@ export default function Navigation() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 autoFocus
                 autoComplete="off"
-                className="mt-1 w-full border-b border-ink bg-transparent pb-2 font-display text-4xl focus:outline-none focus-visible:border-b-2 lg:text-6xl"
+                className="mt-1 w-full border-b border-ink bg-transparent pb-2 display text-4xl focus:outline-none focus-visible:border-b-2 lg:text-6xl"
               />
             </label>
             <button
               type="button"
               onClick={closeSearch}
-              className="-mr-2 grid h-11 w-11 shrink-0 place-items-center"
-              aria-label="Mbyll kërkimin"
+              className="-mr-2 shrink-0 px-2 py-2 text-lg"
             >
-              <XMarkIcon className="h-7 w-7" aria-hidden="true" />
+              Mbyll
             </button>
           </div>
 
@@ -263,7 +254,7 @@ export default function Navigation() {
                         onClick={closeSearch}
                         className="group block py-3"
                       >
-                        <span className="font-display text-2xl decoration-1 underline-offset-4 group-hover:underline">
+                        <span className="display text-2xl decoration-1 underline-offset-4 group-hover:underline">
                           {product.name}
                         </span>
                         <span className="block text-ink-soft">

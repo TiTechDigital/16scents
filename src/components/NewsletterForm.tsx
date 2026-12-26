@@ -40,7 +40,7 @@ export default function NewsletterForm() {
         <label htmlFor="newsletter-email" className="block font-medium">
           Adresa e emailit
         </label>
-        <div className="mt-2 flex flex-col gap-3 sm:flex-row">
+        <div className="flex items-end gap-6 border-b border-ink focus-within:shadow-[0_2px_0_theme(colors.ink.DEFAULT)]">
           <input
             id="newsletter-email"
             type="email"
@@ -48,10 +48,14 @@ export default function NewsletterForm() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="field sm:flex-1"
+            className="w-full min-w-0 flex-1 bg-transparent py-3 text-2xl focus:outline-none"
           />
-          <button type="submit" disabled={isSubmitting} className="btn">
-            {isSubmitting ? "Duke u abonuar…" : "Abonohu"}
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="py-3 text-2xl font-medium tracking-[-0.03em] hover:underline disabled:opacity-60"
+          >
+            {isSubmitting ? "Një çast…" : "Abonohu"}
           </button>
         </div>
       </form>

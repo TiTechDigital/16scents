@@ -8,7 +8,7 @@ export default function NotFound() {
         <p className="mt-6 max-w-[44ch] text-lg">
           Faqja që kërkoni nuk ekziston ose është zhvendosur.
         </p>
-        <Link href="/fragrances" className="btn mt-10">
+        <Link href="/fragrances" className="action mt-10">
           Shiko parfumet
         </Link>
       </div>

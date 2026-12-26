@@ -137,7 +137,7 @@ export default function HomePage() {
 
       {/* Philosophy and craft */}
       <section className="shell py-24 lg:py-40">
-        <p className="max-w-[24ch] text-balance font-display text-4xl leading-[1.12] sm:text-5xl lg:text-7xl lg:leading-[1.08]">
+        <p className="max-w-[24ch] display text-balance text-4xl leading-[1.05] tracking-[-0.045em] sm:text-5xl lg:text-7xl lg:leading-none">
           {quote}
         </p>
         <div className="mt-14 grid gap-8 lg:mt-24 lg:grid-cols-12">
@@ -168,7 +168,7 @@ export default function HomePage() {
 
       {/* Newsletter */}
       <section className="bg-rose py-20 lg:py-28">
-        <div className="shell grid gap-10 lg:grid-cols-2 lg:items-end lg:gap-20">
+        <div className="shell grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-end lg:gap-20">
           <div>
             <h2 className="text-4xl sm:text-5xl lg:text-6xl">
               {text("Stay Updated", "Title", "Qëndroni të përditësuar")}
@@ -235,7 +235,7 @@ function Hero() {
             Parfume që vendosen butë mbi lëkurë dhe lënë një përshtypje që
             mbetet, pa mbizotëruar.
           </p>
-          <Link href="/fragrances" className="btn w-full sm:w-auto lg:mt-6">
+          <Link href="/fragrances" className="action lg:mt-3">
             Zbuloni koleksionin
           </Link>
         </div>
@@ -297,7 +297,7 @@ function SixteenNames({
                 href={`/product/${item.id}`}
                 onMouseEnter={() => setActiveId(item.id)}
                 onFocus={() => setActiveId(item.id)}
-                className={`block py-2 font-display text-5xl leading-[1.15] transition-colors duration-200 xl:text-6xl xl:leading-[1.15] ${
+                className={`display block py-1.5 text-5xl leading-[1.1] tracking-[-0.045em] transition-colors duration-200 xl:text-6xl xl:leading-[1.1] ${
                   item.id === active.id ? "text-ink" : "text-ink/55"
                 }`}
               >
@@ -309,7 +309,7 @@ function SixteenNames({
       </div>
 
       <div className="shell mt-10 lg:mt-16">
-        <Link href="/fragrances" className="btn">
+        <Link href="/fragrances" className="action">
           Shiko të {total} parfumet
         </Link>
       </div>

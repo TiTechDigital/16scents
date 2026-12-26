@@ -16,9 +16,9 @@
   h1,
   h2,
   h3 {
-    @apply font-display;
-    font-weight: 400;
-    line-height: 1.08;
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1;
     text-wrap: balance;
   }
 
@@ -47,24 +47,25 @@
     @apply pl-5 sm:pl-8 lg:pl-[max(3rem,calc((100vw-84rem)/2+3rem))];
   }
 
-  /* Buttons borrow the double frame printed on the black label. */
-  .btn {
-    @apply inline-flex items-center justify-center bg-ink px-7 py-4 text-base font-medium leading-none text-white;
-    box-shadow:
-      inset 0 0 0 4px theme("colors.ink.DEFAULT"),
-      inset 0 0 0 5px rgb(255 255 255 / 0.4);
-    transition: box-shadow 0.25s ease;
+  /* Larger words that are not headings: names, notes, contact details. */
+  .display {
+    font-weight: 500;
+    letter-spacing: -0.03em;
   }
-  .btn:hover:not(:disabled) {
-    box-shadow:
-      inset 0 0 0 4px theme("colors.ink.DEFAULT"),
-      inset 0 0 0 5px theme("colors.brass.light");
+
+  /* Every action on the site is a word, not a box. */
+  .action {
+    @apply inline-block py-2 text-left text-2xl font-medium leading-tight lg:text-3xl;
+    letter-spacing: -0.03em;
+    text-decoration: underline 2px;
+    text-underline-offset: 0.22em;
+    transition: text-underline-offset 0.2s ease;
   }
-  .btn:focus-visible {
-    outline-color: theme("colors.ink.DEFAULT");
+  .action:hover {
+    text-underline-offset: 0.12em;
   }
-  .btn:disabled {
-    opacity: 0.6;
+  .action:disabled {
+    text-decoration-color: transparent;
   }
 
   .link {
@@ -77,11 +78,11 @@
   }
 
   .field {
-    @apply w-full border border-ink/50 bg-white px-4 py-3.5 text-base text-ink placeholder:text-ink-soft;
+    @apply block w-full rounded-none border-0 border-b border-ink bg-transparent px-0 py-2 text-xl text-ink lg:text-2xl;
   }
   .field:focus {
-    outline: 2px solid theme("colors.ink.DEFAULT");
-    outline-offset: 0;
+    outline: none;
+    box-shadow: 0 2px 0 theme("colors.ink.DEFAULT");
   }
   .field[aria-invalid="true"] {
     @apply border-rose-deep;

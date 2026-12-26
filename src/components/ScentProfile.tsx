@@ -42,7 +42,7 @@ function Meter({
     <div className="flex flex-col">
       <dt className="text-ink-soft">{label}</dt>
       <dd className="flex flex-1 flex-col">
-        <span className="block pb-3 font-display text-2xl leading-tight sm:text-xl xl:text-2xl xl:leading-tight">
+        <span className="block pb-3 display text-2xl leading-tight sm:text-xl xl:text-2xl xl:leading-tight">
           {value}
         </span>
         <span aria-hidden="true" className="mt-auto flex gap-1">
@@ -99,7 +99,7 @@ export default function ScentProfile({
                 className="grid gap-x-6 sm:grid-cols-[7rem_1fr] sm:items-baseline"
               >
                 <dt className="text-ink-soft">{layer.label}</dt>
-                <dd className="font-display text-2xl leading-snug">
+                <dd className="display text-2xl leading-snug">
                   {layer.notes.join(", ")}
                 </dd>
               </div>

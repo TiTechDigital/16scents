@@ -20,7 +20,7 @@ export default function Error({
         <p className="mt-6 max-w-[44ch] text-lg">
           Faqja nuk u ngarkua. Provoni përsëri, ose kthehuni pas pak.
         </p>
-        <button type="button" onClick={() => reset()} className="btn mt-10">
+        <button type="button" onClick={() => reset()} className="action mt-10">
           Provo përsëri
         </button>
       </div>
