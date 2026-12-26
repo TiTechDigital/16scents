@@ -7,6 +7,12 @@ const nextConfig = {
   turbopack: {
     root: path.resolve("."),
   },
+  // The history page was replaced by the perfume finder.
+  async redirects() {
+    return [
+      { source: "/about", destination: "/gjej-parfumin", permanent: false },
+    ];
+  },
   images: {
     qualities: [75, 90],
     remotePatterns: [

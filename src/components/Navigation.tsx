@@ -14,7 +14,7 @@ type SearchProduct = {
 
 const links = [
   { name: "Parfumet", href: "/fragrances" },
-  { name: "Rreth nesh", href: "/about" },
+  { name: "Gjej parfumin", href: "/gjej-parfumin" },
   { name: "Kontakt", href: "/contact" },
 ];
 

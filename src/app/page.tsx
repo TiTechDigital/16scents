@@ -11,6 +11,7 @@ import FragranceCard, {
 import LabelWave from "@/components/LabelWave";
 import { usePageContent } from "@/hooks/usePageContent";
 import { normalizeCategory } from "@/lib/category";
+import { scentOptions } from "@/lib/finder";
 
 // The sixteen names shown on the home page, in order. If one is hidden or
 // deleted in the admin panel, the next available perfume takes its place.
@@ -72,15 +73,6 @@ export default function HomePage() {
     (item) => normalizeCategory(item.category) === "men",
   ).length;
 
-  // Only the first sentence is set large, however long the edited text is.
-  const quote = text(
-    "Philosophy",
-    "Quote",
-    "Ne besojmë se një parfum duhet të ndihet, jo të bërtasë.",
-  )
-    .trim()
-    .match(/^.*?[.!?](?=\s|$)|^.+$/)?.[0];
-
   return (
     <main>
       <Hero />
@@ -125,9 +117,7 @@ export default function HomePage() {
           href="/fragrances?category=men"
           title="Për meshkuj"
           detail="Shishja katrore, Extrait de Parfum, 50 ml"
-          action={
-            menCount ? `Shiko të ${menCount} parfumet` : "Shiko parfumet"
-          }
+          action={menCount ? `Shiko të ${menCount} parfumet` : "Shiko parfumet"}
           image="/assets/packaging/black-orchid-50ml.webp"
           alt="Shishja katrore 16 Scents Black Orchid, Extrait de Parfum, 50 ml"
           width={627}
@@ -136,35 +126,33 @@ export default function HomePage() {
         />
       </section>
 
-      {/* Philosophy and craft */}
-      <section className="shell py-24 lg:py-40">
-        <p className="max-w-[24ch] display text-balance text-4xl leading-[1.05] tracking-[-0.045em] sm:text-5xl lg:text-7xl lg:leading-none">
-          {quote}
-        </p>
-        <div className="mt-14 grid gap-8 lg:mt-24 lg:grid-cols-12">
-          <h2 className="text-3xl lg:col-span-4 lg:col-start-5">
-            {text("Craftsmanship", "Title", "Krijuar me kujdes")}
+      {/* Start the perfume finder from the first question */}
+      <section className="shell grid gap-x-12 gap-y-8 py-24 lg:grid-cols-12 lg:py-40">
+        <div className="lg:col-span-5">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl">
+            Çfarë arome ju pëlqen?
           </h2>
-          <div className="space-y-5 text-lg lg:col-span-7 lg:col-start-5">
-            <p>
-              {text(
-                "Craftsmanship",
-                "Description 1",
-                "Çdo shishe është rezultat i një vlerësimi të kujdesshëm. Ne punojmë me mjeshtër të parfumerisë për të krijuar aroma që janë njëkohësisht të përjetshme dhe bashkëkohore.",
-              )}
-            </p>
-            <p>
-              {text(
-                "Craftsmanship",
-                "Description 2",
-                "Përkushtimi ynë ndaj cilësisë do të thotë të përdorim vetëm përbërësit më të mirë, në përqendrime të sakta, që aroma të zgjasë sa më gjatë.",
-              )}
-            </p>
-            <Link href="/about" className="link inline-block py-2 font-medium">
-              Lexo historinë tonë
-            </Link>
-          </div>
+          <p className="mt-4 max-w-[34ch] text-lg text-ink-soft">
+            Zgjidhni një dhe ju tregojmë parfumet që ju përshtaten.
+          </p>
         </div>
+        <ul className="lg:col-span-7">
+          {scentOptions.map((option) => (
+            <li key={option.value}>
+              <Link
+                href={`/gjej-parfumin?aroma=${option.value}`}
+                className="group block py-3 lg:py-4"
+              >
+                <span className="display block text-4xl leading-tight tracking-[-0.045em] transition-colors duration-200 group-hover:text-rose-deep sm:text-5xl sm:leading-tight xl:text-6xl xl:leading-tight">
+                  {option.label}
+                </span>
+                <span className="mt-1 block text-ink-soft">
+                  {option.examples}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
     </main>
   );

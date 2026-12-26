@@ -9,12 +9,12 @@ const groups = [
       { name: "Për femra", href: "/fragrances?category=women" },
       { name: "Për meshkuj", href: "/fragrances?category=men" },
       { name: "Unisex", href: "/fragrances?category=uni" },
+      { name: "Gjej parfumin", href: "/gjej-parfumin" },
     ],
   },
   {
     title: "16 Scents",
     links: [
-      { name: "Historia jonë", href: "/about" },
       { name: "Kontakt", href: "/contact" },
       { name: "Kushtet", href: "/policies#showcase-terms" },
       { name: "Privatësia", href: "/policies#privacy-policy" },
