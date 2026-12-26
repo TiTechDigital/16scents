@@ -32,7 +32,7 @@ const labelSerif = EB_Garamond({
 export const metadata: Metadata = {
   title: "16scents | Vetrinë parfumesh",
   description:
-    "16scents. Një vetrinë e përzgjedhur parfumesh me aroma firmë për të dhe për të.",
+    "16scents. Një përzgjedhje parfumesh për femra dhe meshkuj.",
   keywords: "parfum, aroma, luks, minimal, 16scents, vetrinë",
   openGraph: {
     title: "16scents | Vetrinë parfumesh",

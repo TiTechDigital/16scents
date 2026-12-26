@@ -17,7 +17,7 @@ const articles: Article[] = [
     id: 1,
     title: "Arti i shtresimit të parfumeve",
     excerpt:
-      "Zbuloni si të krijoni aromën tuaj firmë përmes artit të lashtë të shtresimit të parfumeve. Eksploroni teknikat e përdorura nga shtëpitë e luksit në mbarë botën.",
+      "Zbuloni si të krijoni aromën tuaj përmes artit të lashtë të shtresimit të parfumeve. Eksploroni teknikat e përdorura nga shtëpitë e luksit në mbarë botën.",
     date: "10 Janar 2024",
     category: "Teknika",
     readTime: "5 min lexim",
@@ -26,7 +26,7 @@ const articles: Article[] = [
     id: 2,
     title: "Të kuptojmë notat e parfumit",
     excerpt:
-      "Një zhytje e thellë në poezinë e parfumerisë. Mësoni si notat e sipërme, të zemrës dhe bazë krijojnë një simfoni aromatike që evoluon me kalimin e kohës.",
+      "Një zhytje e thellë në poezinë e parfumerisë. Mësoni si notat e sipërme, të zemrës dhe të bazës krijojnë një simfoni aromatike që evoluon me kalimin e kohës.",
     date: "5 Janar 2024",
     category: "Edukim",
     readTime: "7 min lexim",
@@ -37,7 +37,7 @@ const articles: Article[] = [
     excerpt:
       "Pas çdo shishe qëndron një histori zejtarie. Eksploroni nga vijnë përbërësit tanë më të çmuar dhe pse cilësia ka rëndësi.",
     date: "28 Dhjetor 2023",
-    category: "Prapa skenave",
+    category: "Prapa skenës",
     readTime: "6 min lexim",
   },
   {
@@ -86,8 +86,7 @@ export default function JournalPage() {
       <div className="shell pb-24 pt-28 lg:pb-36 lg:pt-40">
         <h1 className="text-6xl sm:text-7xl lg:text-8xl">Ditari</h1>
         <p className="mt-5 max-w-[44ch] text-lg">
-          Histori, njohuri dhe eksplorime të parfumit, zejtarisë dhe artit të
-          jetesës me qëllim.
+          Histori, njohuri dhe eksplorime të parfumit, mjeshtërisë dhe artit të të jetuarit bukur.
         </p>
 
         <div

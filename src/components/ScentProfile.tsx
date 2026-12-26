@@ -78,7 +78,7 @@ export default function ScentProfile({
 
   const facts = [
     { label: "Familja", value: profile?.family },
-    { label: "Parfumer", value: profile?.perfumer?.trim() },
+    { label: "Krijuar nga", value: profile?.perfumer?.trim() },
     { label: "Viti", value: profile?.year ? String(profile.year) : undefined },
     { label: "Stina", value: profile?.seasons?.join(", ") },
     { label: "Rastet", value: profile?.occasions?.join(", ") },
@@ -114,7 +114,7 @@ export default function ScentProfile({
 
       {hasPerformance ? (
         <section>
-          <h2 className="text-3xl">Si mbahet</h2>
+          <h2 className="text-3xl">Sa zgjat dhe sa ndihet</h2>
           <dl className="mt-5 grid gap-x-8 gap-y-6 sm:grid-cols-3">
             <Meter
               label="Qëndrueshmëria"
@@ -127,7 +127,7 @@ export default function ScentProfile({
               value={PERFORMANCE_LABELS[profile?.sillage ?? 0] ?? "–"}
             />
             <Meter
-              label="Projeksioni"
+              label="Përhapja"
               score={profile?.projection}
               value={PERFORMANCE_LABELS[profile?.projection ?? 0] ?? "–"}
             />

@@ -11,11 +11,11 @@ export default function AboutPage() {
 
   const values = [
     {
-      title: text("Values", "Card 1 Title", "Zejtaria"),
+      title: text("Values", "Card 1 Title", "Mjeshtëria"),
       description: text(
         "Values",
         "Card 1 Description",
-        "Vëmendje e përpiktë ndaj çdo detaji. Ne punojmë me parfumerë mjeshtër për të krijuar aroma që zgjasin.",
+        "Vëmendje e përpiktë ndaj çdo detaji. Ne punojmë me mjeshtër të parfumerisë për të krijuar aroma që zgjasin.",
       ),
     },
     {
@@ -31,18 +31,18 @@ export default function AboutPage() {
       description: text(
         "Values",
         "Card 3 Description",
-        "Pa shkurtore. Pa shtesa të panevojshme. Vetëm aromë e pastër dhe e përqendruar që tregon një histori.",
+        "Pa kompromis. Pa shtesa të panevojshme. Vetëm aromë e pastër dhe e përqendruar që tregon një histori.",
       ),
     },
   ];
 
   const features = [
     {
-      title: text("Commitment", "Feature 1 Title", "Burim etik"),
+      title: text("Commitment", "Feature 1 Title", "Origjinë etike"),
       description: text(
         "Commitment",
         "Feature 1 Description",
-        "Përbërës të buruar me respekt për natyrën dhe komunitetet.",
+        "Përbërës të zgjedhur me respekt për natyrën dhe komunitetet.",
       ),
     },
     {
@@ -50,7 +50,7 @@ export default function AboutPage() {
       description: text(
         "Commitment",
         "Feature 2 Description",
-        "Procese të dizajnuara për të minimizuar ndikimin mjedisor.",
+        "Procese të menduara për të ulur ndikimin në mjedis.",
       ),
     },
   ];
@@ -66,7 +66,7 @@ export default function AboutPage() {
             {text(
               "Hero",
               "Description",
-              "Ne besojmë në luksin e qetë, dizajnin e menduar dhe aromën e përjetshme.",
+              "Ne besojmë në luksin e qetë, dizajnin e menduar mirë dhe aromën e përjetshme.",
             )}
           </p>
         </div>
@@ -85,6 +85,7 @@ export default function AboutPage() {
               height={1118}
               priority
               sizes="(max-width: 1024px) 76vw, 40vw"
+              quality={90}
               className="relative w-full"
             />
           </div>
@@ -100,14 +101,14 @@ export default function AboutPage() {
             {text(
               "Our Story",
               "Paragraph 1",
-              "16scents lindi nga një bindje e thjeshtë: se eleganca e vërtetë kërkon përmbajtje. Në një botë teprice, ne zgjodhëm thjeshtësinë. Në një kulturë zhurme, ne zgjodhëm qetësinë.",
+              "16scents lindi nga një bindje e thjeshtë: se eleganca e vërtetë kërkon maturi. Në një botë të tepruar, ne zgjodhëm thjeshtësinë. Në një kulturë të zhurmshme, ne zgjodhëm qetësinë.",
             )}
           </p>
           <p>
             {text(
               "Our Story",
               "Paragraph 2",
-              "Çdo aromë krijohet me qëllim, duke përdorur vetëm përbërësit më të mirë. Ne besojmë se një aromë duhet të evoluojë me ju gjatë ditës, duke u bërë pjesë e historisë tuaj pa e mbuluar atë.",
+              "Çdo aromë krijohet me kujdes, duke përdorur vetëm përbërësit më të mirë. Ne besojmë se një aromë duhet të evoluojë me ju gjatë ditës, duke u bërë pjesë e historisë tuaj pa e mbuluar atë.",
             )}
           </p>
           <p>
@@ -139,7 +140,7 @@ export default function AboutPage() {
       </section>
 
       <section className="grid bg-straw lg:grid-cols-2">
-        <div className="relative order-last flex justify-center pt-4 lg:order-first lg:pt-24">
+        <div className="relative order-last flex justify-center pb-16 lg:order-first lg:items-center lg:py-24">
           <Image
             src="/assets/packaging/black-orchid-50ml.webp"
             alt={text(
@@ -149,11 +150,12 @@ export default function AboutPage() {
             )}
             width={627}
             height={1190}
-            sizes="(max-width: 1024px) 62vw, 30vw"
-            className="-mb-[12%] w-[62%] self-end lg:w-[56%]"
+            sizes="(max-width: 1024px) 56vw, 25vw"
+            quality={90}
+            className="w-[56%] lg:w-[50%]"
           />
         </div>
-        <div className="shell py-20 lg:ml-0 lg:max-w-[42rem] lg:self-center lg:py-32">
+        <div className="shell pb-14 pt-20 lg:ml-0 lg:max-w-[42rem] lg:self-center lg:py-32">
           <h2 className="text-4xl lg:text-5xl">
             {text("Commitment", "Title", "Përkushtimi ynë")}
           </h2>
@@ -161,7 +163,7 @@ export default function AboutPage() {
             {text(
               "Commitment",
               "Paragraph 1",
-              "Në një botë që feston tepricën, ne festojmë përmbajtjen. Çdo aromë 16scents është një bisedë mes jush dhe aromës: intime, personale, kurrë kërkuese.",
+              "Në një botë që feston tepricën, ne vlerësojmë maturinë. Çdo aromë 16scents është një bisedë mes jush dhe aromës: intime, personale dhe kurrë e tepruar.",
             )}
           </p>
           <dl className="mt-10 grid gap-8 sm:grid-cols-2">
@@ -178,17 +180,17 @@ export default function AboutPage() {
       <section className="relative bg-rose py-24 lg:py-32">
         <div className="shell">
           <h2 className="text-5xl lg:text-7xl">
-            {text("CTA", "Title", "Përjetoni thelbin")}
+            {text("CTA", "Title", "Gjeni aromën tuaj")}
           </h2>
           <p className="mt-5 max-w-[44ch] text-lg">
             {text(
               "CTA",
               "Description",
-              "Zbuloni parfumet që përcaktojnë luksin e qetë dhe gjeni aromën tuaj firmë.",
+              "Shikoni të gjithë koleksionin dhe zgjidhni parfumin që ju përshtatet.",
             )}
           </p>
           <Link href="/fragrances" className="action mt-8">
-            {text("CTA", "Button Text", "Zbuloni koleksionin")}
+            {text("CTA", "Button Text", "Zbulo koleksionin")}
           </Link>
         </div>
       </section>

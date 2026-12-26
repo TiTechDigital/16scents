@@ -8,6 +8,7 @@ const nextConfig = {
     root: path.resolve("."),
   },
   images: {
+    qualities: [75, 90],
     remotePatterns: [
       {
         protocol: "https",

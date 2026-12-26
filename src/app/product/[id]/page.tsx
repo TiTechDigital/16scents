@@ -3,12 +3,8 @@
 import type { Fragrance } from "@/data/fragrances";
 import BottleStage from "@/components/BottleStage";
 import FragranceCard from "@/components/FragranceCard";
-import ScentProfile, {
-  type ScentProfileData,
-} from "@/components/ScentProfile";
-import {
-  StarIcon as StarOutlineIcon,
-} from "@heroicons/react/24/outline";
+import ScentProfile, { type ScentProfileData } from "@/components/ScentProfile";
+import { StarIcon as StarOutlineIcon } from "@heroicons/react/24/outline";
 import { StarIcon as StarSolidIcon } from "@heroicons/react/24/solid";
 import { notFound } from "next/navigation";
 import { useEffect, useState, use } from "react";
@@ -211,10 +207,11 @@ export default function ProductPage({ params }: ProductPageProps) {
                 score,
                 product: {
                   id: String(item.id),
-                  name: String(item.name || "Unnamed"),
+                  name: String(item.name || "Pa emër"),
                   tagline: String(item.tagline || ""),
                   image: typeof item.image === "string" ? item.image : "",
-                  category: typeof item.category === "string" ? item.category : "",
+                  category:
+                    typeof item.category === "string" ? item.category : "",
                 } as RelatedFragrance,
               };
             });
@@ -291,7 +288,9 @@ export default function ProductPage({ params }: ProductPageProps) {
     if (!fragrance) return;
 
     if (selectedRating < 1 || selectedRating > 5) {
-      setReviewMessage("Ju lutemi zgjidhni një vlerësim me yje përpara se të dërgoni.");
+      setReviewMessage(
+        "Ju lutemi zgjidhni një vlerësim me yje përpara se të dërgoni.",
+      );
       return;
     }
 
@@ -348,8 +347,9 @@ export default function ProductPage({ params }: ProductPageProps) {
             name={fragrance.name}
             category={fragrance.category}
             priority
-            sizes="(max-width: 1024px) 60vw, 34vw"
-            className="h-[72svh] lg:h-full"
+            sizes="(max-width: 1024px) 78vw, 36vw"
+            rounded="rounded-[2rem]"
+            className="mx-3 mt-16 h-[62svh] lg:m-4 lg:h-[calc(100svh-2rem)]"
           />
         </div>
 
@@ -389,7 +389,7 @@ export default function ProductPage({ params }: ProductPageProps) {
           </p>
 
           <Link href="/contact" className="action mt-8">
-            Na pyesni për këtë parfum
+            Pyet për këtë parfum
           </Link>
 
           <div className="mt-16">
@@ -427,7 +427,7 @@ export default function ProductPage({ params }: ProductPageProps) {
               </ul>
             ) : (
               <p className="mt-4 text-lg">
-                Nuk ka vlerësime ende. Ndani të parin.
+                Nuk ka vlerësime ende. Shkruani të parin.
               </p>
             )}
           </div>
@@ -435,7 +435,11 @@ export default function ProductPage({ params }: ProductPageProps) {
           <form onSubmit={handleReviewSubmit} className="space-y-6">
             <h3 className="text-3xl">Vlerësoni {fragrance.name}</h3>
 
-            <div role="group" aria-label="Vlerësimi me yje" className="-ml-2 flex">
+            <div
+              role="group"
+              aria-label="Vlerësimi me yje"
+              className="-ml-2 flex"
+            >
               {Array.from({ length: 5 }, (_, index) => {
                 const value = index + 1;
                 const ActiveStar =
@@ -483,7 +487,11 @@ export default function ProductPage({ params }: ProductPageProps) {
               />
             </div>
 
-            <button type="submit" disabled={isSubmittingReview} className="action">
+            <button
+              type="submit"
+              disabled={isSubmittingReview}
+              className="action"
+            >
               {isSubmittingReview ? "Duke dërguar…" : "Dërgo vlerësimin"}
             </button>
             <p role="status" className="min-h-[1.6em] font-medium">

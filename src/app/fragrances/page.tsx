@@ -6,6 +6,7 @@ import Link from "next/link";
 import FragranceCard, {
   type FragranceSummary,
 } from "@/components/FragranceCard";
+import SortMenu from "@/components/SortMenu";
 import { type Category, normalizeCategory } from "@/lib/category";
 
 type CategoryFilter = "all" | Category;
@@ -19,9 +20,9 @@ const categoryOptions: Array<{ value: CategoryFilter; label: string }> = [
 ];
 
 const sortOptions: Array<{ value: SortOption; label: string }> = [
-  { value: "featured", label: "Më të rejat" },
-  { value: "name-asc", label: "Emri A–Z" },
-  { value: "name-desc", label: "Emri Z–A" },
+  { value: "featured", label: "Të rekomanduara" },
+  { value: "name-asc", label: "Emri, A–Z" },
+  { value: "name-desc", label: "Emri, Z–A" },
 ];
 
 const gridClass =
@@ -40,9 +41,16 @@ export default function FragrancesPage() {
 
 function LoadingGrid() {
   return (
-    <div className={gridClass} role="status" aria-label="Duke ngarkuar parfumet">
+    <div
+      className={gridClass}
+      role="status"
+      aria-label="Duke ngarkuar parfumet"
+    >
       {Array.from({ length: 8 }, (_, i) => (
-        <div key={i} className="aspect-[4/5] animate-pulse bg-petal" />
+        <div
+          key={i}
+          className="aspect-[4/5] animate-pulse rounded-3xl bg-petal"
+        />
       ))}
     </div>
   );
@@ -53,9 +61,10 @@ function LoadingGrid() {
 function alternateBottles(items: FragranceSummary[]) {
   const rose = items.filter((i) => normalizeCategory(i.category) === "women");
   const noir = items.filter((i) => normalizeCategory(i.category) !== "women");
-  return Array.from({ length: Math.max(rose.length, noir.length) }, (_, i) =>
-    [rose[i], noir[i]],
-  )
+  return Array.from({ length: Math.max(rose.length, noir.length) }, (_, i) => [
+    rose[i],
+    noir[i],
+  ])
     .flat()
     .filter(Boolean);
 }
@@ -130,11 +139,11 @@ function Catalogue() {
         </p>
       ) : null}
 
-      <div className="mb-10 mt-10 flex flex-col gap-5 lg:mb-14 lg:mt-14 lg:flex-row lg:items-center lg:justify-between">
+      <div className="mb-6 mt-8 flex flex-col gap-3 sm:gap-5 lg:mb-14 lg:mt-14 lg:flex-row lg:items-center lg:justify-between">
         <div
           role="group"
           aria-label="Filtro sipas kategorisë"
-          className="hide-scrollbar -mx-5 flex gap-6 overflow-x-auto px-5 sm:mx-0 sm:gap-9 sm:px-0"
+          className="flex justify-between sm:justify-start sm:gap-9"
         >
           {categoryOptions.map((option) => {
             const isActive = category === option.value;
@@ -155,7 +164,7 @@ function Catalogue() {
               >
                 {option.label}
                 {status === "ready" ? (
-                  <span className="ml-1.5 text-sm tabular-nums text-ink-soft">
+                  <span className="ml-1.5 hidden text-sm tabular-nums text-ink-soft sm:inline">
                     {count}
                   </span>
                 ) : null}
@@ -164,20 +173,12 @@ function Catalogue() {
           })}
         </div>
 
-        <label className="flex items-center gap-3">
-          <span className="text-ink-soft">Rendit</span>
-          <select
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as SortOption)}
-            className="border-b border-ink/50 bg-white py-2 pr-1"
-          >
-            {sortOptions.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </label>
+        <div className="flex items-center justify-between">
+          <p className="tabular-nums text-ink-soft sm:hidden">
+            {status === "ready" ? `${visible.length} parfume` : null}
+          </p>
+          <SortMenu options={sortOptions} value={sortBy} onChange={setSortBy} />
+        </div>
       </div>
 
       {status === "loading" ? (

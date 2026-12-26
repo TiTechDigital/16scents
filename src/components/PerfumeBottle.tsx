@@ -121,6 +121,7 @@ export default function PerfumeBottle({
         height={bottle.h}
         priority={priority}
         sizes={sizes}
+        quality={90}
         className="h-full w-full object-contain"
       />
       <LabelName name={name} variant={variant} />

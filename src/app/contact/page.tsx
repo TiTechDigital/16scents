@@ -67,13 +67,13 @@ export default function ContactPage() {
     <main className="grid lg:min-h-svh lg:grid-cols-[5fr_6fr]">
       <div className="pl-shell bg-petal pb-16 pr-5 pt-32 sm:pr-8 lg:pb-24 lg:pt-40">
         <h1 className="text-6xl sm:text-7xl">
-          {text("Header", "Title", "Lidhuni me ne")}
+          {text("Header", "Title", "Na kontaktoni")}
         </h1>
         <p className="mt-6 max-w-[40ch] text-lg">
           {text(
             "Header",
             "Description",
-            "Pyetje rreth parfumeve tona? Reagime për përvojën tuaj? Na shkruani.",
+            "Keni një pyetje për parfumet tona ose doni të na tregoni përvojën tuaj? Na shkruani.",
           )}
         </p>
 
@@ -103,9 +103,9 @@ export default function ContactPage() {
               {text("Contact Info", "Hours Label", "Orari")}
             </dt>
             <dd>
-              {text("Contact Info", "Hours Mon-Fri", "Hën - Pre: 9:00 - 18:00")}
+              {text("Contact Info", "Hours Mon-Fri", "E hënë – e premte: 9:00–18:00")}
               <br />
-              {text("Contact Info", "Hours Sat-Sun", "Sht - Die: 10:00 - 16:00")}{" "}
+              {text("Contact Info", "Hours Sat-Sun", "E shtunë – e diel: 10:00–16:00")}{" "}
               {text("Contact Info", "Hours Timezone", "(CET)")}
             </dd>
           </div>

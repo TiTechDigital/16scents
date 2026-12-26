@@ -69,13 +69,15 @@ export default function HomePage() {
   const womenCount = products.filter(
     (item) => normalizeCategory(item.category) === "women",
   ).length;
-  const otherCount = products.length - womenCount;
+  const menCount = products.filter(
+    (item) => normalizeCategory(item.category) === "men",
+  ).length;
 
   // Only the first sentence is set large, however long the edited text is.
   const quote = text(
     "Philosophy",
     "Quote",
-    "Ne besojmë se aroma duhet të jetë e qëllimshme, jo e zhurmshme.",
+    "Ne besojmë se një parfum duhet të ndihet, jo të bërtasë.",
   )
     .trim()
     .match(/^.*?[.!?](?=\s|$)|^.+$/)?.[0];
@@ -88,13 +90,13 @@ export default function HomePage() {
       <section id="featured-collection" className="scroll-mt-16 py-20 lg:py-32">
         <div className="shell">
           <h2 className="text-4xl sm:text-5xl lg:text-6xl">
-            {text("Featured Collection", "Title", "Koleksioni i zgjedhur")}
+            {text("Featured Collection", "Title", "Përzgjedhja jonë")}
           </h2>
           <p className="mt-4 max-w-[64ch] text-lg text-ink-soft">
             {text(
               "Featured Collection",
               "Subtitle",
-              "Gjashtëmbëdhjetë parfume nga koleksioni ynë, për të filluar.",
+              "Gjashtëmbëdhjetë parfume për të nisur.",
             )}
           </p>
         </div>
@@ -105,14 +107,14 @@ export default function HomePage() {
       <section
         id="packaging"
         aria-label="Dy shishet tona"
-        className="grid scroll-mt-16 md:grid-cols-2"
+        className="shell grid scroll-mt-20 gap-3 md:grid-cols-2 md:gap-5"
       >
         <BottlePanel
           href="/fragrances?category=women"
           title="Për femra"
           detail="Shishja e rrumbullakët, 30 ml"
           action={
-            womenCount ? `Shiko ${womenCount} parfume` : "Shiko parfumet"
+            womenCount ? `Shiko të ${womenCount} parfumet` : "Shiko parfumet"
           }
           image="/assets/packaging/coco-vanilla-30ml.webp"
           alt="Shishja e rrumbullakët 16 Scents Coco Vanilla, 30 ml"
@@ -122,10 +124,10 @@ export default function HomePage() {
         />
         <BottlePanel
           href="/fragrances?category=men"
-          title="Për meshkuj dhe unisex"
+          title="Për meshkuj"
           detail="Shishja katrore, Extrait de Parfum, 50 ml"
           action={
-            otherCount ? `Shiko ${otherCount} parfume` : "Shiko parfumet"
+            menCount ? `Shiko të ${menCount} parfumet` : "Shiko parfumet"
           }
           image="/assets/packaging/black-orchid-50ml.webp"
           alt="Shishja katrore 16 Scents Black Orchid, Extrait de Parfum, 50 ml"
@@ -142,25 +144,25 @@ export default function HomePage() {
         </p>
         <div className="mt-14 grid gap-8 lg:mt-24 lg:grid-cols-12">
           <h2 className="text-3xl lg:col-span-4 lg:col-start-5">
-            {text("Craftsmanship", "Title", "Krijuar me qëllim")}
+            {text("Craftsmanship", "Title", "Krijuar me kujdes")}
           </h2>
           <div className="space-y-5 text-lg lg:col-span-7 lg:col-start-5">
             <p>
               {text(
                 "Craftsmanship",
                 "Description 1",
-                "Çdo shishe është rezultat i një vlerësimi të kujdesshëm. Ne punojmë me parfumerë mjeshtër për të krijuar aroma që janë njëkohësisht të përjetshme dhe bashkëkohore.",
+                "Çdo shishe është rezultat i një vlerësimi të kujdesshëm. Ne punojmë me mjeshtër të parfumerisë për të krijuar aroma që janë njëkohësisht të përjetshme dhe bashkëkohore.",
               )}
             </p>
             <p>
               {text(
                 "Craftsmanship",
                 "Description 2",
-                "Përkushtimi ynë ndaj cilësisë do të thotë të përdorim vetëm përbërësit më të mirë, të përzier në përqendrime të sakta për performancë dhe qëndrueshmëri optimale.",
+                "Përkushtimi ynë ndaj cilësisë do të thotë të përdorim vetëm përbërësit më të mirë, në përqendrime të sakta, që aroma të zgjasë sa më gjatë.",
               )}
             </p>
             <Link href="/about" className="link inline-block py-2 font-medium">
-              Lexoni historinë tonë
+              Lexo historinë tonë
             </Link>
           </div>
         </div>
@@ -171,13 +173,13 @@ export default function HomePage() {
         <div className="shell grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-end lg:gap-20">
           <div>
             <h2 className="text-4xl sm:text-5xl lg:text-6xl">
-              {text("Stay Updated", "Title", "Qëndroni të përditësuar")}
+              {text("Stay Updated", "Title", "Qëndroni në kontakt")}
             </h2>
             <p className="mt-4 max-w-[44ch] text-lg">
               {text(
                 "Stay Updated",
                 "Description",
-                "Vetëm njoftime për koleksionin dhe publikime të reja.",
+                "Ju shkruajmë vetëm kur kemi parfume dhe lajme të reja.",
               )}
             </p>
           </div>
@@ -206,6 +208,7 @@ function Hero() {
               height={1118}
               priority
               sizes="(max-width: 1024px) 46vw, 25vw"
+              quality={90}
               className="relative w-full"
             />
           </div>
@@ -219,6 +222,7 @@ function Hero() {
             height={1190}
             priority
             sizes="(max-width: 1024px) 39vw, 21vw"
+            quality={90}
             className="relative w-full"
           />
         </div>
@@ -232,11 +236,10 @@ function Hero() {
         </h1>
         <div className="lg:max-w-[25rem]">
           <p className="hidden text-lg leading-snug xl:[@media(min-height:820px)]:block">
-            Parfume që vendosen butë mbi lëkurë dhe lënë një përshtypje që
-            mbetet, pa mbizotëruar.
+            Parfume që bien butë mbi lëkurë dhe lënë gjurmë, pa u imponuar.
           </p>
           <Link href="/fragrances" className="action lg:mt-3">
-            Zbuloni koleksionin
+            Zbulo koleksionin
           </Link>
         </div>
       </div>
@@ -268,14 +271,8 @@ function SixteenNames({
 
   return (
     <>
-      {/* Phones and tablets: a shelf to swipe */}
-      <ul className="hide-scrollbar mt-10 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 sm:scroll-px-8 sm:px-8 lg:hidden">
-        {items.map((item) => (
-          <li key={item.id} className="w-[68vw] max-w-[19rem] shrink-0 snap-start">
-            <FragranceCard fragrance={item} sizes="50vw" />
-          </li>
-        ))}
-      </ul>
+      {/* Phones and tablets: whole cards only, swiped a screenful at a time */}
+      <Shelf items={items} />
 
       {/* Desktop: point at a name and it is printed on the bottle */}
       <div className="shell mt-16 hidden grid-cols-12 gap-12 lg:grid">
@@ -317,6 +314,52 @@ function SixteenNames({
   );
 }
 
+function Shelf({ items }: { items: FragranceSummary[] }) {
+  const [progress, setProgress] = useState({ start: 0, size: 0 });
+
+  const measure = (el: HTMLUListElement | null) => {
+    if (!el || !el.scrollWidth) return;
+    const next = {
+      start: el.scrollLeft / el.scrollWidth,
+      size: el.clientWidth / el.scrollWidth,
+    };
+    setProgress((prev) =>
+      prev.start === next.start && prev.size === next.size ? prev : next,
+    );
+  };
+
+  return (
+    <div className="shell mt-10 lg:hidden">
+      <ul
+        ref={measure}
+        onScroll={(e) => measure(e.currentTarget)}
+        className="hide-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto"
+      >
+        {items.map((item) => (
+          <li
+            key={item.id}
+            className="w-[calc((100%-0.75rem)/2)] shrink-0 snap-start odd:snap-always md:w-[calc((100%-2.25rem)/4)]"
+          >
+            <FragranceCard fragrance={item} />
+          </li>
+        ))}
+      </ul>
+      <div
+        aria-hidden="true"
+        className="relative mt-8 h-[3px] overflow-hidden rounded-full bg-petal"
+      >
+        <div
+          className="absolute inset-y-0 rounded-full bg-ink"
+          style={{
+            left: `${progress.start * 100}%`,
+            width: `${progress.size * 100}%`,
+          }}
+        />
+      </div>
+    </div>
+  );
+}
+
 function BottlePanel({
   href,
   title,
@@ -342,28 +385,27 @@ function BottlePanel({
   return (
     <Link
       href={href}
-      className={`group relative block h-[calc(var(--h)*0.88+10.5rem)] overflow-hidden [--h:107vw] md:[--h:min(53vw,46rem)] lg:h-[calc(var(--h)*0.88+12.5rem)] ${
+      className={`group relative isolate block h-[calc(var(--h)+12rem)] overflow-hidden rounded-[2rem] [--h:88vw] md:[--h:min(46vw,38rem)] lg:h-[calc(var(--h)+16rem)] ${
         rose ? "bg-petal text-ink" : "bg-straw text-petal"
       }`}
     >
-      {/* Close enough to read the label; the cap runs off the top */}
       <div
-        className="absolute bottom-[10.5rem] left-1/2 h-[var(--h)] -translate-x-1/2 lg:bottom-[12.5rem]"
+        className="absolute left-1/2 top-8 h-[var(--h)] -translate-x-1/2 lg:top-12"
         style={{ aspectRatio: `${width} / ${height}` }}
       >
         <LabelWave className={rose ? "text-rose" : "text-ink"} />
+        <BottleShadow />
         <Image
           src={image}
           alt={alt}
           width={width}
           height={height}
-          sizes="(max-width: 768px) 80vw, 40vw"
+          sizes="(max-width: 768px) 66vw, 34vw"
+          quality={90}
           className="relative h-full w-full"
         />
       </div>
-      <div
-        className={`absolute inset-x-0 bottom-0 pb-7 pr-5 lg:pb-10 ${rose ? "pl-shell" : "pl-5 sm:pl-8 lg:pl-12"}`}
-      >
+      <div className="absolute inset-x-0 bottom-0 px-6 pb-7 lg:px-10 lg:pb-10">
         <h2 className="text-3xl lg:text-5xl">{title}</h2>
         <p className="mt-2">{detail}</p>
         <p className="link mt-3 inline-block font-medium group-hover:decoration-2">

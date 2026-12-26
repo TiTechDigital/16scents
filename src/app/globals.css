@@ -153,6 +153,74 @@
   animation: none;
 }
 
+/* Menu and search: a rounded sheet that unfolds from the header bar. */
+.sheet {
+  width: calc(100% - 1rem);
+  max-width: none;
+  max-height: calc(100dvh - 1rem);
+  margin: 0.5rem;
+  overflow-y: auto;
+  border-radius: 1.75rem;
+  background: #ffffff;
+  color: theme("colors.ink.DEFAULT");
+}
+.sheet::backdrop {
+  background: rgb(33 22 27 / 0.45);
+}
+.sheet[open] {
+  animation: sheet-unfold 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sheet[open]::backdrop {
+  animation: hero-appear 0.3s ease;
+}
+.sheet[open] .sheet-content {
+  animation: hero-appear 0.3s ease 0.1s backwards;
+}
+.sheet[data-closing] {
+  animation: sheet-fold 0.24s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+}
+.sheet[data-closing]::backdrop {
+  animation: sheet-fade 0.24s ease forwards;
+}
+
+@keyframes sheet-unfold {
+  from {
+    clip-path: inset(0 0 calc(100% - 3rem) 0 round 1.75rem);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 1.75rem);
+  }
+}
+@keyframes sheet-fold {
+  60% {
+    opacity: 1;
+  }
+  to {
+    clip-path: inset(0 0 calc(100% - 3rem) 0 round 1.75rem);
+    opacity: 0;
+  }
+}
+@keyframes sheet-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+.sort-panel {
+  transform-origin: top right;
+  animation: sort-open 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes sort-open {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
 /* Tiles: the label colour rises behind the bottle you point at. */
 @media (hover: hover) {
   .tile .wave-on-hover {

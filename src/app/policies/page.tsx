@@ -6,7 +6,7 @@ const policySections = [
     title: "Kushtet e vetrinës",
     points: [
       "Kjo faqe është një vetrinë parfumesh për 16scents. Ajo nuk shet produkte dhe nuk kryen pagesa online.",
-      "Të gjitha emrat, përshkrimet dhe notat e parfumeve paraqiten vetëm për informacion dhe zbulim.",
+      "Të gjithë emrat, përshkrimet dhe notat e parfumeve paraqiten vetëm për informacion.",
       "Disponueshmëria dhe prezantimi i produkteve mund të përditësohen në çdo kohë pa njoftim paraprak.",
     ],
   },

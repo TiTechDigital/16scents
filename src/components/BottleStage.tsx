@@ -5,6 +5,8 @@ interface BottleStageProps {
   name: string;
   category?: string | null;
   className?: string;
+  /** Corner radius class. */
+  rounded?: string;
   /** Show the label colour all the time, or only when the tile is pointed at. */
   wave?: "always" | "hover";
   /** Fill more of the panel; for small tiles. */
@@ -18,6 +20,7 @@ export default function BottleStage({
   name,
   category,
   className = "",
+  rounded = "rounded-3xl",
   wave = "always",
   large = false,
   priority,
@@ -27,12 +30,16 @@ export default function BottleStage({
   const { w, h } = BOTTLES[variant];
   const rose = variant === "rose";
   const height = large
-    ? rose ? "h-[74%]" : "h-[84%]"
-    : rose ? "h-[66%]" : "h-[77%]";
+    ? rose
+      ? "h-[74%]"
+      : "h-[84%]"
+    : rose
+      ? "h-[66%]"
+      : "h-[77%]";
 
   return (
     <div
-      className={`relative overflow-hidden ${rose ? "bg-petal" : "bg-straw"} ${className}`}
+      className={`relative isolate overflow-hidden ${rounded} ${rose ? "bg-petal" : "bg-straw"} ${className}`}
     >
       <div
         className={`absolute ${large ? "bottom-[8%]" : "bottom-[9%]"} left-1/2 -translate-x-1/2 ${height}`}

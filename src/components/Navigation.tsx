@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import BottleStage from "./BottleStage";
 import BrandMark from "./BrandMark";
 
 type SearchProduct = {
@@ -16,6 +17,36 @@ const links = [
   { name: "Rreth nesh", href: "/about" },
   { name: "Kontakt", href: "/contact" },
 ];
+
+const collections = [
+  {
+    name: "Për femra",
+    href: "/fragrances?category=women",
+    bottle: "Coco Vanilla",
+    category: "women",
+  },
+  {
+    name: "Për meshkuj",
+    href: "/fragrances?category=men",
+    bottle: "Black Orchid",
+    category: "men",
+  },
+];
+
+// Plays the sheet's closing movement, then really closes the dialog.
+function closeSheet(dialog: HTMLDialogElement | null) {
+  if (!dialog?.open || dialog.dataset.closing) return;
+  const finish = () => {
+    delete dialog.dataset.closing;
+    dialog.close();
+  };
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    finish();
+    return;
+  }
+  dialog.dataset.closing = "true";
+  setTimeout(finish, 220);
+}
 
 export default function Navigation() {
   const pathname = usePathname();
@@ -39,7 +70,7 @@ export default function Navigation() {
     searchDialog.current?.showModal();
     setIsSearchOpen(true);
   };
-  const closeSearch = () => searchDialog.current?.close();
+  const closeSearch = () => closeSheet(searchDialog.current);
   const onSearchClosed = () => {
     setIsSearchOpen(false);
     setSearchQuery("");
@@ -49,7 +80,7 @@ export default function Navigation() {
     menuDialog.current?.showModal();
     setIsMenuOpen(true);
   };
-  const closeMenu = () => menuDialog.current?.close();
+  const closeMenu = () => closeSheet(menuDialog.current);
 
   useEffect(() => {
     if (!isSearchOpen) {
@@ -159,22 +190,34 @@ export default function Navigation() {
               onClick={openMenu}
               className="-mr-2 px-2 py-2 md:hidden"
             >
-              Menyja
+              Menu
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile menu */}
+      {/* Mobile menu: the header bar itself unfolds */}
       <dialog
         ref={menuDialog}
         onClose={() => setIsMenuOpen(false)}
-        aria-label="Menyja"
-        className="m-0 h-dvh max-h-none w-full max-w-none bg-rose text-ink"
+        onCancel={(e) => {
+          e.preventDefault();
+          closeMenu();
+        }}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) closeMenu();
+        }}
+        aria-label="Menu"
+        className="sheet"
       >
-        <div className="flex h-full flex-col">
-          <div className="shell flex h-16 shrink-0 items-center justify-between">
-            <BrandMark className="h-9 w-auto" />
+        <div className="px-3 pb-3">
+          <div className="flex h-12 items-center justify-between">
+            <span className="flex items-center gap-3">
+              <BrandMark className="h-9 w-auto" />
+              <span className="text-lg font-semibold leading-none">
+                16 Scents
+              </span>
+            </span>
             <button
               type="button"
               onClick={closeMenu}
@@ -183,21 +226,48 @@ export default function Navigation() {
               Mbyll
             </button>
           </div>
-          <nav
-            aria-label="Menyja"
-            className="shell mt-auto flex flex-col pb-14 display text-5xl leading-tight"
-          >
-            {[{ name: "Kryefaqja", href: "/" }, ...links].map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={closeMenu}
-                className="py-2"
-              >
-                {link.name}
-              </Link>
-            ))}
-          </nav>
+          <div className="sheet-content">
+            <nav
+              aria-label="Menu"
+              className="display flex flex-col py-5 text-3xl"
+            >
+              {[{ name: "Kryefaqja", href: "/" }, ...links].map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={closeMenu}
+                  aria-current={
+                    (
+                      link.href === "/"
+                        ? pathname === "/"
+                        : pathname.startsWith(link.href)
+                    )
+                      ? "page"
+                      : undefined
+                  }
+                  className="py-2 leading-tight aria-[current=page]:text-rose-deep"
+                >
+                  {link.name}
+                </Link>
+              ))}
+            </nav>
+            <div className="grid grid-cols-2 gap-2">
+              {collections.map((item) => (
+                <Link key={item.href} href={item.href} onClick={closeMenu}>
+                  <BottleStage
+                    name={item.bottle}
+                    category={item.category}
+                    large
+                    sizes="30vw"
+                    className="aspect-square"
+                  />
+                  <span className="block px-1 pb-1 pt-2.5 font-medium">
+                    {item.name}
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </dialog>
 
@@ -205,13 +275,17 @@ export default function Navigation() {
       <dialog
         ref={searchDialog}
         onClose={onSearchClosed}
+        onCancel={(e) => {
+          e.preventDefault();
+          closeSearch();
+        }}
         onClick={(e) => {
           if (e.target === e.currentTarget) closeSearch();
         }}
         aria-label="Kërko parfume"
-        className="m-0 w-full max-w-none bg-white text-ink backdrop:bg-ink/50"
+        className="sheet"
       >
-        <div className="shell pb-10 pt-6 lg:pb-14 lg:pt-8">
+        <div className="sheet-content px-3 pb-6 pt-4 lg:px-10 lg:pb-12 lg:pt-8">
           <div className="flex items-end gap-4">
             <label className="flex-1">
               <span className="block text-sm text-ink-soft">
