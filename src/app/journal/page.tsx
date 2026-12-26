@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import NewsletterForm from "@/components/NewsletterForm";
 
 interface Article {
   id: number;
@@ -123,18 +122,6 @@ export default function JournalPage() {
           ))}
         </ul>
       </div>
-
-      <section className="bg-rose py-20 lg:py-28">
-        <div className="shell grid gap-10 lg:grid-cols-2 lg:items-end lg:gap-20">
-          <div>
-            <h2 className="text-4xl lg:text-6xl">Abonohuni në ditarin tonë</h2>
-            <p className="mt-4 max-w-[44ch] text-lg">
-              Historitë më të reja dhe njohuritë për parfumet, në emailin tuaj.
-            </p>
-          </div>
-          <NewsletterForm />
-        </div>
-      </section>
     </main>
   );
 }

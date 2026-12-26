@@ -9,7 +9,6 @@ import FragranceCard, {
   type FragranceSummary,
 } from "@/components/FragranceCard";
 import LabelWave from "@/components/LabelWave";
-import NewsletterForm from "@/components/NewsletterForm";
 import { usePageContent } from "@/hooks/usePageContent";
 import { normalizeCategory } from "@/lib/category";
 
@@ -165,25 +164,6 @@ export default function HomePage() {
               Lexo historinë tonë
             </Link>
           </div>
-        </div>
-      </section>
-
-      {/* Newsletter */}
-      <section className="bg-rose py-20 lg:py-28">
-        <div className="shell grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-end lg:gap-20">
-          <div>
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl">
-              {text("Stay Updated", "Title", "Qëndroni në kontakt")}
-            </h2>
-            <p className="mt-4 max-w-[44ch] text-lg">
-              {text(
-                "Stay Updated",
-                "Description",
-                "Ju shkruajmë vetëm kur kemi parfume dhe lajme të reja.",
-              )}
-            </p>
-          </div>
-          <NewsletterForm />
         </div>
       </section>
     </main>
