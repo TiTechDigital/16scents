@@ -1,8 +1,8 @@
 "use client";
 
 import type { Fragrance } from "@/data/fragrances";
-import ScrollReveal from "@/components/ScrollReveal";
-import PerfumeBottle from "@/components/PerfumeBottle";
+import BottleStage from "@/components/BottleStage";
+import FragranceCard from "@/components/FragranceCard";
 import ScentProfile, {
   type ScentProfileData,
 } from "@/components/ScentProfile";
@@ -11,8 +11,9 @@ import {
 } from "@heroicons/react/24/outline";
 import { StarIcon as StarSolidIcon } from "@heroicons/react/24/solid";
 import { notFound } from "next/navigation";
-import { useEffect, useRef, useState, use } from "react";
+import { useEffect, useState, use } from "react";
 import Link from "next/link";
+import { categoryLabels, normalizeCategory } from "@/lib/category";
 
 interface ProductPageProps {
   params: Promise<{ id: string }>;
@@ -96,7 +97,7 @@ function Stars({
         return (
           <ActiveStar
             key={starValue}
-            className={`block align-middle ${sizeClass} ${rating >= starValue ? "text-amber-500" : "text-gray-300"}`}
+            className={`block align-middle ${sizeClass} ${rating >= starValue ? "text-brass" : "text-ink/30"}`}
             aria-hidden="true"
           />
         );
@@ -123,8 +124,6 @@ export default function ProductPage({ params }: ProductPageProps) {
   const [reviewMessage, setReviewMessage] = useState<string | null>(null);
 
   const [loading, setLoading] = useState(true);
-
-  const relatedCarouselRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!productId) return;
@@ -267,32 +266,18 @@ export default function ProductPage({ params }: ProductPageProps) {
 
   if (loading) {
     return (
-      <div className="bg-white  min-h-screen flex items-center justify-center">
-        <p className="text-gray-500 ">Duke u ngarkuar…</p>
-      </div>
+      <main className="grid min-h-screen lg:grid-cols-2">
+        <div className="h-[80svh] animate-pulse bg-petal lg:h-svh" />
+        <p className="shell py-10 text-ink-soft lg:pt-40" role="status">
+          Duke u ngarkuar…
+        </p>
+      </main>
     );
   }
 
   if (!fragrance) {
     notFound();
   }
-
-  const scrollRelatedCarousel = (direction: "prev" | "next") => {
-    const container = relatedCarouselRef.current;
-    if (!container) return;
-
-    const firstCard = container.querySelector<HTMLElement>(
-      '[data-related-card="true"]',
-    );
-    const cardWidth = firstCard?.offsetWidth || 280;
-    const gap = 20;
-    const distance = cardWidth + gap;
-
-    container.scrollBy({
-      left: direction === "next" ? distance : -distance,
-      behavior: "smooth",
-    });
-  };
 
   const orderedReviews = reviews.slice().sort((a, b) => {
     const aTime = new Date(a.createdAt).getTime();
@@ -353,350 +338,173 @@ export default function ProductPage({ params }: ProductPageProps) {
     }
   };
 
+  const category = normalizeCategory(fragrance.category);
+
   return (
-    <div className="bg-white  min-h-screen">
-      {/* Breadcrumb */}
-      <div className="border-b border-gray-200 ">
-        <div className="max-w-7xl mx-auto px-6 py-4 text-sm text-gray-500  font-light">
-          <Link href="/" className="hover:text-black ">
-            Kryefaqja
+    <main>
+      <div className="grid lg:grid-cols-2">
+        <div className="lg:sticky lg:top-0 lg:h-svh">
+          <BottleStage
+            name={fragrance.name}
+            category={fragrance.category}
+            priority
+            sizes="(max-width: 1024px) 60vw, 34vw"
+            className="h-[72svh] lg:h-full"
+          />
+        </div>
+
+        <div className="px-5 pb-20 pt-10 sm:px-8 lg:px-16 lg:pb-32 lg:pt-40 xl:px-24">
+          <p className="text-ink-soft">
+            <Link href="/fragrances" className="link">
+              Parfumet
+            </Link>
+            {category ? (
+              <>
+                {" / "}
+                <Link
+                  href={`/fragrances?category=${category}`}
+                  className="link"
+                >
+                  {categoryLabels[category]}
+                </Link>
+              </>
+            ) : null}
+          </p>
+          <h1 className="mt-5 text-5xl sm:text-6xl xl:text-7xl">
+            {fragrance.name}
+          </h1>
+          <p className="mt-3 text-xl">{fragrance.tagline}</p>
+
+          {reviewCount > 0 && (
+            <div className="mt-5 flex items-center gap-2.5">
+              <Stars rating={Math.round(averageRating)} />
+              <p>
+                {`${averageRating.toFixed(1)} nga ${reviewCount} vlerësim${reviewCount === 1 ? "" : "e"}`}
+              </p>
+            </div>
+          )}
+
+          <p className="mt-8 max-w-[58ch] text-lg">
+            {fragrance.fullDescription}
+          </p>
+
+          <Link href="/contact" className="btn mt-8 w-full sm:w-auto">
+            Na pyesni për këtë parfum
           </Link>
-          <span className="mx-2">/</span>
-          <Link href="/fragrances" className="hover:text-black ">
-            Koleksioni
-          </Link>
-          <span className="mx-2">/</span>
-          <span className="text-black ">{fragrance.name}</span>
+
+          <div className="mt-16">
+            <ScentProfile
+              profile={fragrance.scentProfile}
+              topNotes={fragrance.topNotes}
+              heartNotes={fragrance.heartNotes}
+              baseNotes={fragrance.baseNotes}
+            />
+          </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 py-20 grid grid-cols-1 lg:grid-cols-2 gap-20">
-        {/* IMAGE */}
-        <ScrollReveal>
-          <div className="sticky top-24">
-            <div className="relative">
-              <div className="flex items-center justify-center rounded-3xl border border-gray-200 bg-gradient-to-br from-gray-50 to-gray-100 px-6 py-10 sm:py-14">
-                <PerfumeBottle
-                  name={fragrance.name}
-                  category={fragrance.category}
-                  priority
-                  className="w-[62%] max-w-[320px] drop-shadow-[0_24px_30px_rgba(0,0,0,0.2)]"
-                  sizes="(max-width: 1024px) 60vw, 30vw"
-                />
-              </div>
-            </div>
-          </div>
-        </ScrollReveal>
-
-        {/* DETAILS */}
-        <ScrollReveal delay={100}>
-          <div className="space-y-10 animate-fade-in-up">
-            <div>
-              <p className="text-xs tracking-[0.2em] text-gray-500  mb-4 uppercase">
-                {fragrance.scentProfile?.concentration ?? "Eau de Parfum"}
-              </p>
-              <h1 className="text-5xl md:text-6xl font-serif font-light mb-4 tracking-tight text-gray-900 ">
-                {fragrance.name}
-              </h1>
-              <p className="text-xl text-gray-600  font-light italic">
-                {fragrance.tagline}
-              </p>
-              {reviewCount > 0 && (
-                <div className="mt-5 inline-flex items-center gap-2.5 leading-none">
-                  <Stars
-                    rating={Math.round(averageRating)}
-                    sizeClass="h-5 w-5"
-                  />
-                  <p className="text-sm text-gray-600 font-light leading-none">
-                    {`${averageRating.toFixed(1)} mesatarisht (${reviewCount} vlerësim${reviewCount === 1 ? "" : "e"})`}
-                  </p>
-                </div>
-              )}
-            </div>
-
-            <div>
-              <h2 className="text-sm tracking-[0.2em] uppercase mb-4 font-medium text-gray-900 ">
-                Përshkrimi
-              </h2>
-              <p className="text-gray-600  font-light leading-relaxed text-lg">
-                {fragrance.fullDescription}
-              </p>
-            </div>
-
-            {fragrance.scentProfile ? (
-              <ScentProfile
-                profile={fragrance.scentProfile}
-                topNotes={fragrance.topNotes}
-                heartNotes={fragrance.heartNotes}
-                baseNotes={fragrance.baseNotes}
-              />
+      {/* Reviews */}
+      <section className="bg-petal py-20 lg:py-28">
+        <div className="shell grid gap-14 lg:grid-cols-2 lg:gap-24">
+          <div>
+            <h2 className="text-4xl lg:text-5xl">Vlerësimet</h2>
+            {orderedReviews.length > 0 ? (
+              <ul className="mt-8 space-y-8">
+                {orderedReviews.map((review) => (
+                  <li key={review.id}>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                      <p className="font-semibold">{review.name}</p>
+                      <Stars rating={review.rating} sizeClass="h-4 w-4" />
+                      <span className="text-sm text-ink-soft">
+                        {formatReviewDate(review.createdAt)}
+                      </span>
+                    </div>
+                    {review.comment ? (
+                      <p className="mt-2 max-w-[58ch]">{review.comment}</p>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
             ) : (
-            <div className="rounded-2xl border border-gray-200 bg-gray-50/60 p-6">
-              <h2 className="text-sm tracking-[0.2em] uppercase mb-4 font-medium text-gray-900">
-                Notat e parfumit
-              </h2>
-
-              {fragrance.topNotes.length > 0 ||
-              fragrance.heartNotes.length > 0 ||
-              fragrance.baseNotes.length > 0 ? (
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  {[
-                    { label: "Notat e sipërme", notes: fragrance.topNotes },
-                    { label: "Notat e zemrës", notes: fragrance.heartNotes },
-                    { label: "Notat bazë", notes: fragrance.baseNotes },
-                  ].map((group) => (
-                    <div
-                      key={group.label}
-                      className="rounded-xl border border-gray-200 bg-white p-4"
-                    >
-                      <p className="text-xs uppercase tracking-[0.2em] text-gray-500 mb-3">
-                        {group.label}
-                      </p>
-                      <p className="text-sm text-gray-700 font-light leading-relaxed">
-                        {group.notes.length > 0
-                          ? group.notes.join(" • ")
-                          : "Nuk është specifikuar"}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <p className="text-sm text-gray-500 font-light">
-                  Notat e parfumit do të përditësohen së shpejti.
-                </p>
-              )}
-            </div>
+              <p className="mt-4 text-lg">
+                Nuk ka vlerësime ende. Ndani të parin.
+              </p>
             )}
-
-            {/* VETRINE ACTIONS */}
-            <div className="flex gap-4 flex-col sm:flex-row">
-              <Link
-                href="/contact"
-                className="flex-1 text-center bg-black text-white rounded-full py-4 px-8 uppercase text-sm tracking-widest border border-black hover:bg-white hover:text-black transition-all duration-500 ease-out"
-              >
-                Na kontaktoni
-              </Link>
-            </div>
           </div>
-        </ScrollReveal>
-      </div>
 
-      {/* REVIEWS */}
-      <section className="border-t border-gray-200 py-16 lg:py-20 bg-gray-50/50">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-            <ScrollReveal>
-              <div className="rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 space-y-5">
-                <div>
-                  <p className="text-xs tracking-[0.2em] uppercase mb-2 font-medium text-gray-500">
-                    Vlerësimi juaj
-                  </p>
-                  <h2 className="text-2xl font-serif font-light text-gray-900">
-                    Vlerësoni këtë aromë
-                  </h2>
-                  <p className="text-sm text-gray-500 font-light mt-2">
-                    Shtoni një vlerësim me yje dhe një koment opsional.
-                  </p>
-                </div>
+          <form onSubmit={handleReviewSubmit} className="space-y-6">
+            <h3 className="text-3xl">Vlerësoni {fragrance.name}</h3>
 
-                <form onSubmit={handleReviewSubmit} className="space-y-4">
-                  <input
-                    type="text"
-                    value={reviewName}
-                    onChange={(e) => setReviewName(e.target.value)}
-                    placeholder="Emri juaj (opsional)..."
-                    className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-black transition-colors"
-                  />
+            <div role="group" aria-label="Vlerësimi me yje" className="-ml-2 flex">
+              {Array.from({ length: 5 }, (_, index) => {
+                const value = index + 1;
+                const ActiveStar =
+                  selectedRating >= value ? StarSolidIcon : StarOutlineIcon;
 
-                  <div className="flex items-center gap-2">
-                    {Array.from({ length: 5 }, (_, index) => {
-                      const value = index + 1;
-                      const ActiveStar =
-                        selectedRating >= value
-                          ? StarSolidIcon
-                          : StarOutlineIcon;
-
-                      return (
-                        <button
-                          key={value}
-                          type="button"
-                          onClick={() => setSelectedRating(value)}
-                          className="p-1 text-amber-500 hover:scale-110 transition-transform"
-                          aria-label={`Vlerëso me ${value} yje`}
-                        >
-                          <ActiveStar className="h-7 w-7" aria-hidden="true" />
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <textarea
-                    value={reviewText}
-                    onChange={(e) => setReviewText(e.target.value)}
-                    placeholder="Shkruani përshtypjen tuaj (opsionale)..."
-                    rows={4}
-                    className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-black transition-colors"
-                  />
-
+                return (
                   <button
-                    type="submit"
-                    disabled={isSubmittingReview}
-                    className="rounded-full px-6 py-3 bg-gray-900 text-white text-sm font-medium hover:bg-black transition-colors disabled:opacity-60"
+                    key={value}
+                    type="button"
+                    onClick={() => setSelectedRating(value)}
+                    aria-pressed={selectedRating === value}
+                    className="p-2 text-brass focus-visible:outline-offset-0"
+                    aria-label={`Vlerëso me ${value} yje`}
                   >
-                    {isSubmittingReview ? "Duke dërguar..." : "Dërgo vlerësimin"}
+                    <ActiveStar className="h-8 w-8" aria-hidden="true" />
                   </button>
-                </form>
+                );
+              })}
+            </div>
 
-                {reviewMessage && (
-                  <p className="text-sm text-gray-600 font-light">
-                    {reviewMessage}
-                  </p>
-                )}
-              </div>
-            </ScrollReveal>
+            <div>
+              <label htmlFor="review-name" className="mb-2 block font-medium">
+                Emri (opsional)
+              </label>
+              <input
+                id="review-name"
+                type="text"
+                autoComplete="name"
+                value={reviewName}
+                onChange={(e) => setReviewName(e.target.value)}
+                className="field"
+              />
+            </div>
 
-            <ScrollReveal delay={100}>
-              <div className="rounded-2xl border border-gray-200 bg-white p-6 sm:p-8">
-                <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-                  <div>
-                    <p className="text-xs tracking-[0.2em] uppercase font-medium text-gray-500 mb-2">
-                      Vlerësimet e përdoruesve
-                    </p>
-                    <h3 className="text-2xl font-serif font-light text-gray-900">
-                      Përshtypjet e klientëve
-                    </h3>
-                  </div>
-                  {reviewCount > 0 && (
-                    <div className="inline-flex items-center gap-2.5 leading-none">
-                      <Stars
-                        rating={Math.round(averageRating)}
-                        sizeClass="h-4 w-4"
-                      />
-                      <p className="text-sm text-gray-600 font-light leading-none">
-                        {`${averageRating.toFixed(1)} / 5 (${reviewCount})`}
-                      </p>
-                    </div>
-                  )}
-                </div>
+            <div>
+              <label htmlFor="review-text" className="mb-2 block font-medium">
+                Përshtypja juaj (opsionale)
+              </label>
+              <textarea
+                id="review-text"
+                value={reviewText}
+                onChange={(e) => setReviewText(e.target.value)}
+                rows={4}
+                className="field"
+              />
+            </div>
 
-                {orderedReviews.length > 0 ? (
-                  <div className="max-h-[460px] overflow-y-auto pr-1">
-                    <ul className="space-y-3">
-                      {orderedReviews.map((review) => (
-                        <li
-                          key={review.id}
-                          className="rounded-xl border border-gray-200 p-4 bg-gray-50/60"
-                        >
-                          <div className="flex items-center justify-between gap-3 mb-3">
-                            <div className="flex items-center gap-3">
-                              <p className="text-sm font-medium text-gray-900">
-                                {review.name}
-                              </p>
-                              <Stars
-                                rating={review.rating}
-                                sizeClass="h-4 w-4"
-                              />
-                            </div>
-                            <span className="text-xs text-gray-500 font-light whitespace-nowrap">
-                              {formatReviewDate(review.createdAt)}
-                            </span>
-                          </div>
-                          {review.comment ? (
-                            <p className="text-sm text-gray-700 font-light leading-relaxed">
-                              {review.comment}
-                            </p>
-                          ) : (
-                            <p className="text-sm text-gray-500 font-light italic">
-                              Pa koment të shkruar.
-                            </p>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : (
-                  <p className="text-sm text-gray-500 font-light">
-                    Nuk ka vlerësime ende. Bëhuni i pari që ndan përshtypjen tuaj.
-                  </p>
-                )}
-              </div>
-            </ScrollReveal>
-          </div>
+            <button type="submit" disabled={isSubmittingReview} className="btn">
+              {isSubmittingReview ? "Duke dërguar…" : "Dërgo vlerësimin"}
+            </button>
+            <p role="status" className="min-h-[1.6em] font-medium">
+              {reviewMessage}
+            </p>
+          </form>
         </div>
       </section>
 
       {relatedFragrances.length > 0 && (
-        <section className="border-t border-gray-200 py-16 lg:py-20">
-          <div className="max-w-7xl mx-auto px-6">
-            <ScrollReveal>
-              <div className="mb-8">
-                <p className="text-xs tracking-[0.25em] uppercase text-gray-500 font-medium mb-3">
-                  Aroma të ngjashme
-                </p>
-                <h2 className="text-3xl md:text-4xl font-serif font-light text-gray-900">
-                  Aroma të tjera që mund t'ju pëlqejnë
-                </h2>
-              </div>
-            </ScrollReveal>
-
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => scrollRelatedCarousel("prev")}
-                className="hidden md:flex absolute left-0 top-1/2 z-10 -translate-y-1/2 -translate-x-1/2 h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white shadow-sm text-gray-700 hover:text-black hover:border-black transition-colors"
-                aria-label="Rrëshqit aromat e ngjashme majtas"
-              >
-                ‹
-              </button>
-
-              <button
-                type="button"
-                onClick={() => scrollRelatedCarousel("next")}
-                className="hidden md:flex absolute right-0 top-1/2 z-10 -translate-y-1/2 translate-x-1/2 h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white shadow-sm text-gray-700 hover:text-black hover:border-black transition-colors"
-                aria-label="Rrëshqit aromat e ngjashme djathtas"
-              >
-                ›
-              </button>
-
-              <div
-                ref={relatedCarouselRef}
-                className="flex gap-4 overflow-x-auto scroll-smooth pb-2 pr-1 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden"
-                style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-              >
-                {relatedFragrances.map((item, index) => (
-                  <ScrollReveal key={item.id} delay={index * 90}>
-                    <Link
-                      href={`/product/${item.id}`}
-                      data-related-card="true"
-                      className="group block shrink-0 snap-start rounded-2xl border border-gray-200 bg-white overflow-hidden hover:shadow-lg transition-all duration-300 w-[260px] sm:w-[280px] lg:w-[300px]"
-                    >
-                      <div className="relative aspect-[4/5] bg-gray-50 overflow-hidden">
-                        <div className="absolute inset-0 flex items-center justify-center p-6">
-                          <PerfumeBottle
-                            name={item.name}
-                            category={item.category}
-                            className="h-full max-w-full transition-transform duration-500 group-hover:scale-105 drop-shadow-[0_12px_18px_rgba(0,0,0,0.15)]"
-                            sizes="260px"
-                          />
-                        </div>
-                      </div>
-
-                      <div className="p-4 space-y-2">
-                        <h3 className="text-lg font-serif font-medium text-gray-900 leading-tight">
-                          {item.name}
-                        </h3>
-                        <p className="text-sm text-gray-600 font-light line-clamp-2 min-h-[2.5rem]">
-                          {item.tagline || "Eau de Parfum"}
-                        </p>
-                      </div>
-                    </Link>
-                  </ScrollReveal>
-                ))}
-              </div>
-            </div>
-          </div>
+        <section className="shell py-20 lg:py-28">
+          <h2 className="text-4xl lg:text-5xl">Mund t&apos;ju pëlqejnë edhe</h2>
+          <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 lg:grid-cols-4">
+            {relatedFragrances.map((item) => (
+              <li key={item.id}>
+                <FragranceCard fragrance={item} />
+              </li>
+            ))}
+          </ul>
         </section>
       )}
-    </div>
+    </main>
   );
 }

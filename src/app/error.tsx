@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import Button from "@/components/Button";
 
 export default function Error({
   error,
@@ -11,27 +10,20 @@ export default function Error({
   reset: () => void;
 }) {
   useEffect(() => {
-    // Log the error to an error reporting service
     console.error(error);
   }, [error]);
 
   return (
-    <div className="min-h-[70vh] flex flex-col items-center justify-center px-4 text-center">
-      <h2 className="text-4xl font-serif font-light mb-4 text-gray-900">
-        Diçka shkoi keq
-      </h2>
-      <p className="text-gray-600 font-light mb-8 max-w-md mx-auto">
-        Kërkojmë ndjesë për shqetësimin. Ndodhi një gabim i papritur.
-      </p>
-      <Button
-        variant="primary"
-        onClick={
-          // Attempt to recover by trying to re-render the segment
-          () => reset()
-        }
-      >
-        Provo përsëri
-      </Button>
-    </div>
+    <main className="flex min-h-svh items-center bg-petal">
+      <div className="shell py-32">
+        <h1 className="text-6xl lg:text-8xl">Diçka shkoi keq</h1>
+        <p className="mt-6 max-w-[44ch] text-lg">
+          Faqja nuk u ngarkua. Provoni përsëri, ose kthehuni pas pak.
+        </p>
+        <button type="button" onClick={() => reset()} className="btn mt-10">
+          Provo përsëri
+        </button>
+      </div>
+    </main>
   );
 }

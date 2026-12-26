@@ -1,22 +1,17 @@
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="min-h-[70vh] flex flex-col items-center justify-center px-4 text-center">
-      <h2 className="text-4xl font-serif font-light mb-4 text-gray-900">
-        Faqja nuk u gjet
-      </h2>
-      <p className="text-gray-600 font-light mb-8 max-w-md mx-auto">
-        Faqja që kërkoni nuk ekziston ose është zhvendosur.
-      </p>
-      <Link 
-        href="/" 
-        className="inline-flex items-center gap-2 text-black border-b border-black pb-1 hover:opacity-70 transition-opacity font-light"
-      >
-        <ArrowLeft className="w-4 h-4" />
-        Kthehu në kryefaqe
-      </Link>
-    </div>
+    <main className="flex min-h-svh items-center bg-petal">
+      <div className="shell py-32">
+        <h1 className="text-6xl lg:text-8xl">Faqja nuk u gjet</h1>
+        <p className="mt-6 max-w-[44ch] text-lg">
+          Faqja që kërkoni nuk ekziston ose është zhvendosur.
+        </p>
+        <Link href="/fragrances" className="btn mt-10">
+          Shiko parfumet
+        </Link>
+      </div>
+    </main>
   );
 }

@@ -41,56 +41,39 @@ const policySections = [
 
 export default function PoliciesPage() {
   return (
-    <main className="min-h-screen bg-[#fafafa] pt-28 pb-20">
-      <section className="max-w-5xl mx-auto px-6">
-        <div className="text-center mb-12">
-          <span className="inline-block text-xs tracking-[0.3em] uppercase text-gray-500 font-medium mb-4">
-            16scents
-          </span>
-          <h1 className="text-4xl md:text-5xl font-serif font-light text-gray-900 tracking-tight mb-4">
-            Kushtet dhe politikat
-          </h1>
-          <p className="max-w-2xl mx-auto text-gray-600 font-light leading-relaxed">
-            Kjo është një faqe prezantuese për koleksionin e parfumeve 16scents.
-            Këto udhëzime shpjegojnë si funksionon vetrina, si i trajtojmë
-            kërkesat dhe si trajtohen të dhënat tuaja.
-          </p>
-        </div>
+    <main className="shell pb-24 pt-28 lg:pb-36 lg:pt-40">
+      <h1 className="max-w-[12ch] text-6xl sm:text-7xl lg:text-8xl">
+        Kushtet dhe politikat
+      </h1>
+      <p className="mt-6 max-w-[58ch] text-lg">
+        Kjo është një faqe prezantuese për koleksionin e parfumeve 16scents.
+        Këto udhëzime shpjegojnë si funksionon vetrina, si i trajtojmë kërkesat
+        dhe si trajtohen të dhënat tuaja.
+      </p>
 
-        <div className="space-y-5">
-          {policySections.map((section) => (
-            <article
-              id={section.id}
-              key={section.title}
-              className="scroll-mt-32 rounded-2xl border border-gray-200 bg-white p-6 md:p-7"
-            >
-              <h2 className="text-2xl font-serif font-light text-gray-900 mb-4">
-                {section.title}
-              </h2>
-              <ul className="space-y-3 text-gray-700 font-light leading-relaxed text-sm md:text-base">
-                {section.points.map((point) => (
-                  <li key={point} className="flex gap-3">
-                    <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-400 shrink-0" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-
-        <div className="mt-10 rounded-2xl border border-gray-200 bg-white p-6 text-center">
-          <p className="text-sm text-gray-600 font-light mb-4">
-            Keni një pyetje rreth koleksionit?
-          </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center justify-center rounded-full border border-gray-300 px-6 py-3 text-sm font-medium text-gray-900 hover:border-black hover:bg-gray-50 transition-all duration-300"
+      <div className="mt-16 space-y-16 lg:mt-24 lg:space-y-20">
+        {policySections.map((section) => (
+          <section
+            id={section.id}
+            key={section.id}
+            className="grid scroll-mt-28 gap-5 lg:grid-cols-12"
           >
-            Na kontaktoni
-          </Link>
-        </div>
-      </section>
+            <h2 className="text-3xl lg:col-span-4">{section.title}</h2>
+            <ul className="max-w-[64ch] list-disc space-y-3 pl-5 marker:text-rose lg:col-span-7 lg:col-start-6">
+              {section.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+
+      <p className="mt-20 text-lg">
+        Keni një pyetje rreth koleksionit?{" "}
+        <Link href="/contact" className="link font-medium">
+          Na kontaktoni
+        </Link>
+      </p>
     </main>
   );
 }

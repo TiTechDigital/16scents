@@ -1,69 +1,60 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import {
-  Bars3Icon,
-  XMarkIcon,
+  Bars2Icon,
   MagnifyingGlassIcon,
+  XMarkIcon,
 } from "@heroicons/react/24/outline";
+import BrandMark from "./BrandMark";
 
 type SearchProduct = {
   id: string;
   name: string;
   tagline: string;
-  image?: string;
 };
 
-function isValidImageUrl(value?: string): boolean {
-  return Boolean(
-    value &&
-    (value.startsWith("http") ||
-      value.startsWith("/") ||
-      value.startsWith("./")),
-  );
-}
+const links = [
+  { name: "Parfumet", href: "/fragrances" },
+  { name: "Rreth nesh", href: "/about" },
+  { name: "Kontakt", href: "/contact" },
+];
 
 export default function Navigation() {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isMobileAnimating, setIsMobileAnimating] = useState(false);
-
+  const pathname = usePathname();
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState<SearchProduct[]>([]);
   const [isSearching, setIsSearching] = useState(false);
+  const searchDialog = useRef<HTMLDialogElement>(null);
+  const menuDialog = useRef<HTMLDialogElement>(null);
 
-  const closeMobileMenu = () => {
-    setIsMobileAnimating(false);
-    setTimeout(() => setIsMobileMenuOpen(false), 300);
-  };
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-  const openMobileMenu = () => {
-    setIsMobileMenuOpen(true);
-    setTimeout(() => setIsMobileAnimating(true), 10);
-  };
-
-  const toggleMobileMenu = () => {
-    if (isMobileMenuOpen) {
-      closeMobileMenu();
-    } else {
-      openMobileMenu();
-    }
-  };
-
-  const closeSearchModal = () => {
-    setIsSearchOpen(false);
-    setSearchQuery("");
-    setSearchResults([]);
-  };
-
-  const openSearchModal = () => {
-    if (isMobileMenuOpen) {
-      closeMobileMenu();
-    }
+  const openSearch = () => {
+    searchDialog.current?.showModal();
     setIsSearchOpen(true);
   };
+  const closeSearch = () => searchDialog.current?.close();
+  const onSearchClosed = () => {
+    setIsSearchOpen(false);
+    setSearchQuery("");
+  };
+
+  const openMenu = () => {
+    menuDialog.current?.showModal();
+    setIsMenuOpen(true);
+  };
+  const closeMenu = () => menuDialog.current?.close();
 
   useEffect(() => {
     if (!isSearchOpen) {
@@ -101,7 +92,6 @@ export default function Navigation() {
             id: String(item.id ?? ""),
             name: String(item.name ?? ""),
             tagline: String(item.tagline ?? ""),
-            image: typeof item.image === "string" ? item.image : undefined,
           }))
           .filter((item) => item.id && item.name)
           .slice(0, 6);
@@ -124,257 +114,177 @@ export default function Navigation() {
   }, [isSearchOpen, searchQuery]);
 
   useEffect(() => {
-    if (isMobileAnimating || isSearchOpen) {
-      document.body.style.overflow = "hidden";
-      return;
-    }
-
-    document.body.style.overflow = "unset";
-
+    document.body.style.overflow = isMenuOpen || isSearchOpen ? "hidden" : "";
     return () => {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = "";
     };
-  }, [isMobileAnimating, isSearchOpen]);
+  }, [isMenuOpen, isSearchOpen]);
 
-  useEffect(() => {
-    return () => {
-      document.body.style.overflow = "unset";
-    };
-  }, []);
+  const query = searchQuery.trim();
 
   return (
     <>
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80  backdrop-blur-md border-b border-gray-100  transition-all duration-300 animate-slide-down">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-          {/* Logo */}
-          <Link
-            href="/"
-            className="text-2xl font-agrandir font-semibold tracking-tighter hover:opacity-80 transition-opacity duration-300 text-black "
-            style={{ letterSpacing: "-0.04em" }}
-          >
-            16scents
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+          isScrolled ? "bg-white" : "bg-transparent"
+        }`}
+      >
+        <div className="shell flex h-16 items-center justify-between lg:h-20">
+          <Link href="/" className="flex items-center gap-3">
+            <BrandMark className="h-9 w-auto lg:h-10" />
+            <span className="text-lg font-semibold leading-none">
+              16 Scents
+            </span>
           </Link>
 
-          {/* Navigation Links */}
-          <div className="hidden md:flex gap-10 items-center text-sm font-medium tracking-wide">
-            {[
-              { name: "Kryefaqja", href: "/" },
-              { name: "Parfumet", href: "/fragrances" },
-              { name: "Rreth nesh", href: "/about" },
-              { name: "Kontakt", href: "/contact" },
-            ].map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className="relative py-1 text-gray-600  hover:text-black  transition-colors duration-300 group"
-              >
-                {link.name}
-                <span className="absolute bottom-0 left-0 w-0 h-px bg-black  transition-all duration-300 group-hover:w-full" />
-              </Link>
-            ))}
-          </div>
-
-          {/* Search & Mobile Menu */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 md:gap-8">
+            <nav aria-label="Kryesore" className="hidden gap-8 md:flex">
+              {links.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={
+                    pathname.startsWith(link.href) ? "page" : undefined
+                  }
+                  className="py-2 decoration-1 underline-offset-8 hover:underline aria-[current=page]:underline"
+                >
+                  {link.name}
+                </Link>
+              ))}
+            </nav>
             <button
-              onClick={openSearchModal}
-              className="p-1 text-gray-600  hover:text-black  transition-colors duration-200"
+              type="button"
+              onClick={openSearch}
+              className="grid h-11 w-11 place-items-center"
               aria-label="Kërko parfume"
             >
               <MagnifyingGlassIcon className="h-6 w-6" aria-hidden="true" />
             </button>
-
-            <div className="md:hidden">
-              <button
-                onClick={toggleMobileMenu}
-                className="text-gray-600  hover:text-black  focus:outline-none"
-              >
-                {isMobileMenuOpen ? (
-                  <XMarkIcon className="block h-6 w-6" aria-hidden="true" />
-                ) : (
-                  <Bars3Icon className="block h-6 w-6" aria-hidden="true" />
-                )}
-              </button>
-            </div>
-          </div>
-        </div>
-      </nav>
-
-      {/* Mobile Menu Overlay */}
-      {isMobileMenuOpen && (
-        <div
-          className={`fixed inset-0 z-[999] bg-black bg-opacity-50 md:hidden transition-opacity duration-300 ${
-            isMobileAnimating ? "opacity-100" : "opacity-0"
-          }`}
-          onClick={toggleMobileMenu}
-        ></div>
-      )}
-
-      {/* Mobile Menu */}
-      {isMobileMenuOpen && (
-        <div
-          className={`fixed inset-y-0 right-0 w-full max-w-xs bg-white/90  backdrop-blur-md z-[1000] flex flex-col shadow-lg transform transition-transform duration-300 ease-out ${
-            isMobileAnimating ? "translate-x-0" : "translate-x-full"
-          } overflow-y-auto`}
-        >
-          <div className="flex justify-between items-center p-4">
-            <span aria-hidden="true" className="h-6 w-6" />
             <button
-              onClick={toggleMobileMenu}
-              className="text-gray-600  hover:text-black  focus:outline-none"
+              type="button"
+              onClick={openMenu}
+              className="-mr-2 grid h-11 w-11 place-items-center md:hidden"
+              aria-label="Hap menynë"
             >
-              <XMarkIcon className="block h-6 w-6" aria-hidden="true" />
+              <Bars2Icon className="h-7 w-7" aria-hidden="true" />
             </button>
           </div>
-          <div className="flex flex-col items-center justify-center flex-grow space-y-8 pb-8">
-            {[
-              { name: "Kryefaqja", href: "/" },
-              { name: "Parfumet", href: "/fragrances" },
-              { name: "Rreth nesh", href: "/about" },
-              { name: "Kontakt", href: "/contact" },
-            ].map((link) => (
+        </div>
+      </header>
+
+      {/* Mobile menu */}
+      <dialog
+        ref={menuDialog}
+        onClose={() => setIsMenuOpen(false)}
+        aria-label="Menyja"
+        className="m-0 h-dvh max-h-none w-full max-w-none bg-rose text-ink"
+      >
+        <div className="flex h-full flex-col">
+          <div className="shell flex h-16 shrink-0 items-center justify-between">
+            <BrandMark className="h-9 w-auto" />
+            <button
+              type="button"
+              onClick={closeMenu}
+              className="-mr-2 grid h-11 w-11 place-items-center"
+              aria-label="Mbyll menynë"
+            >
+              <XMarkIcon className="h-7 w-7" aria-hidden="true" />
+            </button>
+          </div>
+          <nav
+            aria-label="Menyja"
+            className="shell mt-auto flex flex-col pb-14 font-display text-5xl leading-tight"
+          >
+            {[{ name: "Kryefaqja", href: "/" }, ...links].map((link) => (
               <Link
-                key={link.name}
+                key={link.href}
                 href={link.href}
-                className="text-2xl font-agrandir font-bold text-gray-800  hover:text-black  transition-colors duration-300"
-                onClick={toggleMobileMenu}
+                onClick={closeMenu}
+                className="py-2"
               >
                 {link.name}
               </Link>
             ))}
-          </div>
-          <div className="p-4 text-center border-t border-gray-200 ">
-            <Link
-              href="/"
-              className="text-2xl font-agrandir font-semibold tracking-tighter hover:opacity-80 transition-opacity duration-300 text-black "
-              style={{ letterSpacing: "-0.04em" }}
-              onClick={toggleMobileMenu}
+          </nav>
+        </div>
+      </dialog>
+
+      {/* Search */}
+      <dialog
+        ref={searchDialog}
+        onClose={onSearchClosed}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) closeSearch();
+        }}
+        aria-label="Kërko parfume"
+        className="m-0 w-full max-w-none bg-white text-ink backdrop:bg-ink/50"
+      >
+        <div className="shell pb-10 pt-6 lg:pb-14 lg:pt-8">
+          <div className="flex items-end gap-4">
+            <label className="flex-1">
+              <span className="block text-sm text-ink-soft">
+                Kërko sipas emrit ose përshkrimit
+              </span>
+              <input
+                type="text"
+                enterKeyHint="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                autoFocus
+                autoComplete="off"
+                className="mt-1 w-full border-b border-ink bg-transparent pb-2 font-display text-4xl focus:outline-none focus-visible:border-b-2 lg:text-6xl"
+              />
+            </label>
+            <button
+              type="button"
+              onClick={closeSearch}
+              className="-mr-2 grid h-11 w-11 shrink-0 place-items-center"
+              aria-label="Mbyll kërkimin"
             >
-              16scents
-            </Link>
+              <XMarkIcon className="h-7 w-7" aria-hidden="true" />
+            </button>
           </div>
-        </div>
-      )}
 
-      {/* Search Modal Overlay */}
-      {isSearchOpen && (
-        <div
-          className="fixed inset-0 z-[1000] bg-black/30 transition-opacity duration-300"
-          onClick={closeSearchModal}
-        />
-      )}
-
-      {/* Search Modal */}
-      {isSearchOpen && (
-        <div className="fixed inset-0 z-[1001] flex items-center justify-center px-4 py-8">
-          <div className="bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl w-full max-w-lg border border-gray-200 overflow-hidden">
-            <div className="px-6 py-5 border-b border-gray-200 flex items-center justify-between gap-4">
-              <h3 className="text-lg font-serif font-light text-gray-900">
-                Kërko parfume
-              </h3>
-              <button
-                onClick={closeSearchModal}
-                className="p-1 text-gray-500 hover:text-black transition-colors"
-                aria-label="Mbyll kërkimin"
-              >
-                <XMarkIcon className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
-            <div className="p-6 space-y-4">
-              <div className="relative group">
-                <MagnifyingGlassIcon
-                  className="h-5 w-5 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2"
-                  aria-hidden="true"
-                />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Escape") {
-                      closeSearchModal();
-                    }
-                  }}
-                  placeholder="Kërko sipas emrit ose përshkrimit..."
-                  autoFocus
-                  className="w-full pl-12 pr-4 py-4 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-black focus:border-black bg-white text-gray-900 placeholder:text-gray-400 transition-all duration-300"
-                />
-              </div>
-
-              <div className="max-h-[300px] overflow-y-auto rounded-xl border border-gray-200 bg-white">
-                {searchQuery.trim() === "" ? (
-                  <p className="px-4 py-5 text-sm text-gray-500 font-light">
-                    Filloni të shkruani për sugjerime parfumesh.
-                  </p>
-                ) : isSearching ? (
-                  <p className="px-4 py-5 text-sm text-gray-500 font-light">
-                    Duke kërkuar...
-                  </p>
-                ) : searchResults.length === 0 ? (
-                  <p className="px-4 py-5 text-sm text-gray-500 font-light">
-                    Nuk u gjet asnjë parfum.
-                  </p>
-                ) : (
-                  <ul className="divide-y divide-gray-100">
-                    {searchResults.map((product) => (
-                      <li key={product.id}>
-                        <Link
-                          href={`/product/${product.id}`}
-                          onClick={closeSearchModal}
-                          className="flex items-center gap-3 px-4 py-3 hover:bg-gray-50 transition-colors"
-                        >
-                          <div className="relative h-12 w-12 rounded-lg border border-gray-200 bg-gray-50 overflow-hidden shrink-0">
-                            {isValidImageUrl(product.image) ? (
-                              <Image
-                                src={product.image!}
-                                alt={product.name}
-                                fill
-                                className="object-cover"
-                                sizes="48px"
-                              />
-                            ) : (
-                              <div className="h-full w-full flex items-center justify-center text-gray-500 text-sm font-serif">
-                                {product.name.charAt(0).toUpperCase()}
-                              </div>
-                            )}
-                          </div>
-
-                          <div className="min-w-0 flex-1">
-                            <p className="text-sm font-medium text-gray-900 truncate">
-                              {product.name}
-                            </p>
-                            <p className="text-xs text-gray-500 truncate">
-                              {product.tagline || "Eau de parfum"}
-                            </p>
-                          </div>
-
-
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <button
-                  onClick={closeSearchModal}
-                  className="py-3 rounded-full border border-gray-300 text-gray-700 font-medium text-sm hover:border-gray-900 hover:text-black transition-colors duration-300"
-                >
-                  Mbyll
-                </button>
+          <div className="mt-6 min-h-[8rem]" aria-live="polite">
+            {query === "" ? null : isSearching ? (
+              <p className="text-ink-soft">Duke kërkuar…</p>
+            ) : searchResults.length === 0 ? (
+              <p className="text-ink-soft">
+                Asnjë parfum nuk përputhet me “{query}”. Provoni një emër ose
+                një notë tjetër.
+              </p>
+            ) : (
+              <>
+                <ul className="grid gap-x-12 md:grid-cols-2">
+                  {searchResults.map((product) => (
+                    <li key={product.id}>
+                      <Link
+                        href={`/product/${product.id}`}
+                        onClick={closeSearch}
+                        className="group block py-3"
+                      >
+                        <span className="font-display text-2xl decoration-1 underline-offset-4 group-hover:underline">
+                          {product.name}
+                        </span>
+                        <span className="block text-ink-soft">
+                          {product.tagline}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
                 <Link
-                  href={`/fragrances${searchQuery.trim() ? `?q=${encodeURIComponent(searchQuery)}` : ""}`}
-                  onClick={closeSearchModal}
-                  className="py-3 rounded-full bg-gray-900 text-white font-medium text-sm hover:bg-black transition-colors duration-300 text-center"
+                  href={`/fragrances?q=${encodeURIComponent(query)}`}
+                  onClick={closeSearch}
+                  className="link mt-4 inline-block py-2"
                 >
-                  Shiko të gjitha
+                  Shiko të gjitha rezultatet
                 </Link>
-              </div>
-            </div>
+              </>
+            )}
           </div>
         </div>
-      )}
+      </dialog>
     </>
   );
 }

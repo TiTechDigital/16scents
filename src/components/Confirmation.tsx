@@ -1,73 +1,37 @@
 import Link from "next/link";
-import Button from "@/components/Button";
+
+interface Action {
+  label: string;
+  href: string;
+}
 
 interface ConfirmationProps {
   title: string;
   message: string;
-  details?: React.ReactNode;
-  primaryAction?: {
-    label: string;
-    href: string;
-  };
-  secondaryAction?: {
-    label: string;
-    href: string;
-  };
+  primaryAction?: Action;
+  secondaryAction?: Action;
 }
 
 export default function Confirmation({
   title,
   message,
-  details,
-  primaryAction = { label: "Vazhdo shfletimin", href: "/" },
-  secondaryAction = { label: "Kthehu te koleksioni", href: "/fragrances" },
+  primaryAction = { label: "Kthehu në kryefaqe", href: "/" },
+  secondaryAction = { label: "Shiko koleksionin", href: "/fragrances" },
 }: ConfirmationProps) {
   return (
-    <div className="bg-white min-h-screen pt-32 pb-20">
-      <div className="max-w-2xl mx-auto px-6 text-center">
-        {/* Success Indicator - Simple circle */}
-        <div className="flex justify-center mb-12">
-          <div className="w-16 h-16 border-2 border-black rounded-full flex items-center justify-center">
-            <span className="text-2xl">✓</span>
-          </div>
-        </div>
-
-        {/* Title */}
-        <h1 className="text-5xl font-light tracking-wide font-serif mb-6">
-          {title}
-        </h1>
-
-        {/* Message */}
-        <p className="text-lg text-gray-600 mb-12 font-light leading-relaxed">
-          {message}
-        </p>
-
-        {/* Details */}
-        {details && (
-          <div className="bg-gray-50 border border-gray-200 rounded p-8 mb-12">
-            {details}
-          </div>
-        )}
-
-        {/* Actions */}
-        <div className="flex gap-4 justify-center flex-wrap">
-          {primaryAction && (
-            <Link href={primaryAction.href}>
-              <Button variant="primary">{primaryAction.label}</Button>
-            </Link>
-          )}
-          {secondaryAction && (
-            <Link href={secondaryAction.href}>
-              <Button variant="secondary">{secondaryAction.label}</Button>
-            </Link>
-          )}
-        </div>
-
-        {/* Trust elements */}
-        <div className="mt-16 pt-8 border-t border-gray-200 space-y-3 text-sm text-gray-600 font-light">
-          <p>Faleminderit për besimin tuaj. Do t&apos;ju kontaktojmë së shpejti.</p>
+    <main className="flex min-h-svh items-center bg-petal">
+      <div className="shell py-32">
+        <h1 className="text-6xl lg:text-8xl">{title}</h1>
+        <p className="mt-6 max-w-[44ch] text-lg">{message}</p>
+        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <Link href={primaryAction.href} className="btn">
+            {primaryAction.label}
+          </Link>
+          <Link href={secondaryAction.href} className="link py-2 font-medium">
+            {secondaryAction.label}
+          </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

@@ -2,312 +2,90 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Agrandir (Bold) for 16scents brand heading – compact, no space */
-@font-face {
-  font-family: "Agrandir";
-  src: url("https://db.onlinewebfonts.com/t/1dc7840abb13fcda12aa8d1cb21fb832.woff2")
-    format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    line-height: 1.6;
+  }
 
-html {
-  scroll-behavior: smooth;
-}
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    font-weight: 400;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background-color: theme("colors.ink.DEFAULT");
+    color: theme("colors.petal");
   }
 }
 
-body {
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
-    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background-color: #ffffff;
-  color: #000000;
-  line-height: 1.6;
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease;
-}
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-12;
+  }
 
-button:not([class*="rounded"]) {
-  border-radius: 9999px;
-}
+  /* Left edge of .shell, for panels that run to the side of the screen. */
+  .pl-shell {
+    @apply pl-5 sm:pl-8 lg:pl-[max(3rem,calc((100vw-84rem)/2+3rem))];
+  }
 
-input[type="button"],
-input[type="submit"],
-input[type="reset"] {
-  border-radius: 9999px;
-}
-
-/* Custom animations and utilities */
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes gradient-shift {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-@keyframes pulse-glow {
-  0%,
-  100% {
-    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
-  }
-  50% {
+  /* Buttons borrow the double frame printed on the black label. */
+  .btn {
+    @apply inline-flex items-center justify-center bg-ink px-7 py-4 text-base font-medium leading-none text-white;
     box-shadow:
-      0 0 20px rgba(0, 0, 0, 0.2),
-      0 0 30px rgba(0, 0, 0, 0.1);
+      inset 0 0 0 4px theme("colors.ink.DEFAULT"),
+      inset 0 0 0 5px rgb(255 255 255 / 0.4);
+    transition: box-shadow 0.25s ease;
   }
-}
-
-.animate-fade-in-up {
-  animation: fade-in-up 0.8s ease-out;
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-.animate-gradient-shift {
-  animation: gradient-shift 8s ease infinite;
-  background-size: 400% 400%;
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 2s ease-in-out infinite;
-}
-
-/* Enhanced scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: rgb(243 244 246 / 0.3);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #d1d5db, #9ca3af);
-  border-radius: 4px;
-  border: 2px solid transparent;
-  background-clip: padding-box;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(to bottom, #9ca3af, #6b7280);
-}
-
-/* Glass morphism utility */
-.glass {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-/* Enhanced color gradients and hover effects for improved UI */
-@keyframes rainbow-border {
-  0%,
-  100% {
-    border-image: linear-gradient(45deg, #3b82f6, #8b5cf6) 1;
+  .btn:hover:not(:disabled) {
+    box-shadow:
+      inset 0 0 0 4px theme("colors.ink.DEFAULT"),
+      inset 0 0 0 5px theme("colors.brass.light");
   }
-  25% {
-    border-image: linear-gradient(45deg, #8b5cf6, #ec4899) 1;
+  .btn:focus-visible {
+    outline-color: theme("colors.ink.DEFAULT");
   }
-  50% {
-    border-image: linear-gradient(45deg, #ec4899, #f97316) 1;
+  .btn:disabled {
+    opacity: 0.6;
   }
-  75% {
-    border-image: linear-gradient(45deg, #f97316, #3b82f6) 1;
+
+  .link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
   }
-}
-
-@keyframes color-shift {
-  0%,
-  100% {
-    background: linear-gradient(45deg, #f0f9ff, #fdf4ff);
+  .link:hover {
+    text-decoration-thickness: 2px;
   }
-  33% {
-    background: linear-gradient(45deg, #fef3c7, #fce7f3);
+
+  .field {
+    @apply w-full border border-ink/50 bg-white px-4 py-3.5 text-base text-ink placeholder:text-ink-soft;
   }
-  66% {
-    background: linear-gradient(45deg, #fce7f3, #ecfdf5);
+  .field:focus {
+    outline: 2px solid theme("colors.ink.DEFAULT");
+    outline-offset: 0;
   }
-}
-
-/* Improved hover animations */
-.hover-lift {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.hover-lift:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow:
-    0 25px 50px -12px rgba(0, 0, 0, 0.15),
-    0 0 0 1px rgba(255, 255, 255, 0.05);
-}
-
-/* Gradient text utilities */
-.text-gradient-rainbow {
-  background: linear-gradient(
-    135deg,
-    #667eea 0%,
-    #764ba2 25%,
-    #f093fb 50%,
-    #f5576c 75%,
-    #4facfe 100%
-  );
-  background-size: 300% 300%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: gradient-shift 6s ease infinite;
-}
-
-.text-gradient-warm {
-  background: linear-gradient(135deg, #f093fb 0%, #f5576c 50%, #4facfe 100%);
-  background-size: 200% 200%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: gradient-shift 4s ease infinite;
-}
-
-/* Line clamp utilities for better text truncation */
-.line-clamp-2 {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.line-clamp-3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* Enhanced button hover effects */
-.btn-gradient-hover {
-  position: relative;
-  overflow: hidden;
-  transition: all 0.3s ease;
-}
-
-.btn-gradient-hover::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.2),
-    transparent
-  );
-  transition: left 0.5s;
-}
-
-.btn-gradient-hover:hover::before {
-  left: 100%;
-}
-
-/* Improved focus states for accessibility */
-.focus-ring:focus {
-  outline: none;
-  box-shadow:
-    0 0 0 3px rgba(59, 130, 246, 0.5),
-    0 0 0 1px #3b82f6;
-}
-
-/* Enhanced focus styles */
-.focus-ring:focus {
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
-}
-
-/* Smooth transitions for all interactive elements */
-.smooth-transition {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Card hover effects */
-.card-hover {
-  transition: all 0.3s ease;
-}
-
-.card-hover:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-}
-
-/* Typography */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: "Playfair Display", serif;
-  font-weight: 400;
-  line-height: 1.2;
-  margin-bottom: 1rem;
-}
-
-h1 {
-  font-size: 3rem;
-}
-
-h2 {
-  font-size: 2rem;
-}
-
-h3 {
-  font-size: 1.5rem;
+  .field[aria-invalid="true"] {
+    @apply border-rose-deep;
+  }
 }
 
 @layer utilities {
@@ -320,182 +98,116 @@ h3 {
   }
 }
 
-/* Animations */
-@keyframes fadeInUp {
+/*
+ * Home page opening: the screen starts full of label rose with the brass mark
+ * on it, then the colour drains to the level of the wave on the bottle label.
+ */
+.hero {
+  --b: min(46vw, 25svh);
+}
+@media (min-width: 1024px) {
+  .hero {
+    --b: min(25vw, 42svh);
+  }
+}
+
+@keyframes hero-drain {
   from {
+    transform: translateY(-130svh);
+  }
+}
+@keyframes hero-mark {
+  0% {
     opacity: 0;
-    transform: translateY(20px);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
+  25%,
+  60% {
     opacity: 1;
   }
-}
-
-@keyframes slideInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes slideDown {
-  from {
-    transform: translateY(-100%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 0.8s ease-out forwards;
-}
-
-.animate-fade-in {
-  animation: fadeIn 1s ease-out forwards;
-}
-
-.animate-slide-down {
-  animation: slideDown 0.5s ease-out forwards;
-}
-
-.delay-100 {
-  animation-delay: 100ms;
-}
-
-.delay-200 {
-  animation-delay: 200ms;
-}
-
-.delay-300 {
-  animation-delay: 300ms;
-}
-
-/* Hover Effects */
-.hover-lift {
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.hover-lift:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 10px 25px -5px rgba(0, 0, 0, 0.1),
-    0 8px 10px -6px rgba(0, 0, 0, 0.1);
-}
-
-@keyframes pulse-subtle {
-  0%,
   100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.7;
+    opacity: 0;
   }
 }
-
-@keyframes slideDown {
+@keyframes hero-appear {
   from {
     opacity: 0;
-    transform: translateY(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 
-.animate-fadeInUp {
-  animation: fadeInUp 0.6s ease-out;
+.hero-wave {
+  animation: hero-drain 1.7s cubic-bezier(0.7, 0, 0.15, 1) 0.9s backwards;
+}
+.hero-mark {
+  opacity: 0;
+  animation: hero-mark 1.45s ease both;
+}
+.hero-bottles {
+  animation: hero-appear 0.6s ease 1.4s backwards;
+}
+.hero-copy {
+  animation: hero-appear 0.8s ease 2s backwards;
 }
 
-.animate-fadeIn {
-  animation: fadeIn 0.6s ease-out;
+[data-intro="done"] .hero :is(.hero-wave, .hero-mark, .hero-bottles, .hero-copy) {
+  animation: none;
 }
 
-.animate-slideInLeft {
-  animation: slideInLeft 0.6s ease-out;
+/* Tiles: the label colour rises behind the bottle you point at. */
+@media (hover: hover) {
+  .tile .wave-on-hover {
+    transform: translateY(115%);
+    transition: transform 0.6s cubic-bezier(0.3, 0, 0.1, 1);
+  }
+  .tile:is(:hover, :focus-visible) .wave-on-hover {
+    transform: none;
+  }
 }
 
-.animate-pulse-subtle {
-  animation: pulse-subtle 2s ease-in-out infinite;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
-.animate-slideDown {
-  animation: slideDown 0.4s ease-out;
+/* Element defaults the admin panel was built on. Zero-specificity scope, so
+   utility classes keep winning. */
+:where(.admin-shell) {
+  background-color: #ffffff;
+  color: #000000;
 }
-
-p {
+:where(.admin-shell) :where(h1, h2, h3, h4, h5, h6) {
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+:where(.admin-shell) :where(h1) {
+  font-size: 3rem;
+}
+:where(.admin-shell) :where(h2) {
+  font-size: 2rem;
+}
+:where(.admin-shell) :where(h3) {
+  font-size: 1.5rem;
+}
+:where(.admin-shell) :where(p) {
   margin-bottom: 1rem;
   color: #333333;
 }
-
-/* Links */
-a {
-  color: inherit;
-  text-decoration: none;
-  transition: color 0.2s ease;
+:where(.admin-shell) button:not([class*="rounded"]) {
+  border-radius: 9999px;
 }
-
-/* Remove default input styles */
-input,
-textarea {
-  font-family: inherit;
+:where(.admin-shell) :where(input, textarea) {
   border: 1px solid #e8e8e8;
   padding: 0.75rem;
   background-color: #ffffff;
   color: #000000;
 }
-
-input:focus,
-textarea:focus {
+:where(.admin-shell) :where(input, textarea):focus {
   outline: none;
   border-color: #000000;
-}
-
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #ffffff;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #dcdcdc;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #999999;
-}
-
-/* Smooth theme transition */
-* {
-  transition:
-    background-color 0.3s ease,
-    border-color 0.3s ease,
-    color 0.3s ease;
-}
-
-/* Selection */
-::selection {
-  background-color: #000000;
-  color: #ffffff;
 }

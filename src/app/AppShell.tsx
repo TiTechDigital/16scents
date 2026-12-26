@@ -12,7 +12,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
 
   if (isAdmin) {
     // Admin area has its own header + sidebar layout
-    return <>{children}</>;
+    return <div className="admin-shell">{children}</div>;
   }
 
   return (
@@ -24,4 +24,3 @@ export default function AppShell({ children }: { children: ReactNode }) {
     </>
   );
 }
-

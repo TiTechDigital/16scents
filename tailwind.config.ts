@@ -9,16 +9,20 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        serif: ['"Playfair Display"', "serif"],
-        sans: [
-          "-apple-system",
-          "BlinkMacSystemFont",
-          '"Segoe UI"',
-          "sans-serif",
-        ],
-        agrandir: ["Agrandir", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Optima", "sans-serif"],
+        serif: ["var(--font-display)", "Optima", "sans-serif"],
+        sans: ["var(--font-body)", "system-ui", "sans-serif"],
+        agrandir: ["var(--font-body)", "system-ui", "sans-serif"],
+        "label-script": ["var(--font-label-script)", "cursive"],
+        "label-serif": ["var(--font-label-serif)", "Georgia", "serif"],
       },
       colors: {
+        // Taken from the two bottles
+        rose: { DEFAULT: "#B87D79", deep: "#8E5257" }, // women's label
+        petal: "#F3E6E3", // the same rose, diluted
+        ink: { DEFAULT: "#21161B", soft: "#5E4D53" }, // black label
+        straw: "#E4DCC6", // perfume in the glass
+        brass: { DEFAULT: "#9A6B1C", light: "#E3BC6A" }, // atomiser
         black: "#000000",
         white: "#ffffff",
         gray: {
