@@ -74,7 +74,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-16 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 text-petal/80">
-          <p>© 2026 16 Scents. Të gjitha të drejtat e rezervuara.</p>
+          <p>© 2027 16 Scents. Të gjitha të drejtat e rezervuara.</p>
           <a
             href="#"
             className="py-1.5 decoration-1 underline-offset-4 hover:text-white hover:underline"
